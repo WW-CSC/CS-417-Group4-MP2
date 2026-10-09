@@ -368,6 +368,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 508845593312060490, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 3529640961514986255, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
       propertyPath: m_Name
       value: Yunfan_root
@@ -412,10 +416,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9180392658879242828, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
+      propertyPath: moisturePerSecond
+      value: 40
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6630109511809082160, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
