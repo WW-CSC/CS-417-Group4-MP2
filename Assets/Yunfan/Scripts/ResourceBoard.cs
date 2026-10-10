@@ -23,10 +23,22 @@ namespace Yunfan
 
         void Refresh()
         {
+            var types = (ResourceType[])Enum.GetValues(typeof(ResourceType));
+            int rows = (types.Length + 1) / 2;
             var sb = new StringBuilder();
-            foreach (ResourceType t in Enum.GetValues(typeof(ResourceType)))
-                sb.AppendLine(t + ": " + PlayerResources.Instance.Get(t));
+            for (int i = 0; i < rows; i++)
+            {
+                sb.Append(Line(types[i]));
+                if (i + rows < types.Length)
+                    sb.Append("<pos=55%>").Append(Line(types[i + rows]));
+                sb.AppendLine();
+            }
             text.text = sb.ToString();
+        }
+
+        string Line(ResourceType t)
+        {
+            return t + ": " + PlayerResources.Instance.Get(t);
         }
     }
 }

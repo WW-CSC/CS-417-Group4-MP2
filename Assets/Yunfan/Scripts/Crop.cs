@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Yunfan
@@ -10,36 +11,49 @@ namespace Yunfan
 
         public float growPerSecond = 2.5f;
         public float wiltPerSecond = 5f;
-        public float healPerSecond = 2f;
-        public float nutritionDecayPerSecond = 2f;
-
-        public ResourceType yieldType = ResourceType.Wheat;
+        public ResourceType yieldType = ResourceType.Broccoli;
         public int yieldAmount = 2;
+        public float fullScale = 0.5f;
 
-        public Transform visual;
-        public Color youngColor = new Color(0.3f, 0.7f, 0.2f);
-        public Color matureColor = new Color(0.9f, 0.75f, 0.2f);
-        public Color wiltedColor = new Color(0.4f, 0.3f, 0.15f);
-
+        Transform visual;
+        readonly List<GameObject> stages = new();
+        GameObject deadModel;
+        GameObject shown;
+        Renderer[] renderers;
         SoilPlot soil;
-        Renderer rend;
+        bool dead;
 
-        public bool IsMature => growth >= 100f;
+        public bool IsMature => !dead && growth >= 100f;
+
+        void Awake()
+        {
+            visual = transform.Find("Visual");
+            visual.localPosition = Vector3.up * 0.05f;
+
+            foreach (Transform child in visual)
+            {
+                if (child.name.Contains("Dead")) deadModel = child.gameObject;
+                else stages.Add(child.gameObject);
+            }
+            stages.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+            renderers = visual.GetComponentsInChildren<Renderer>(true);
+        }
 
         void Start()
         {
-            rend = visual.GetComponentInChildren<Renderer>();
-
             GridManager grid = GetComponentInParent<GridManager>();
             if (grid.WorldToCell(transform.position, out Vector2Int cell))
             {
                 GameObject ground = grid.Get(cell, GridLayer.Ground);
                 if (ground != null) soil = ground.GetComponent<SoilPlot>();
             }
+            Refresh();
         }
 
         void Update()
         {
+            if (dead) return;
+
             if (soil == null)
             {
                 Destroy(gameObject);
@@ -50,24 +64,61 @@ namespace Yunfan
             {
                 float boost = 1f + nutrition / 100f;
                 growth = Mathf.Min(100f, growth + growPerSecond * boost * Time.deltaTime);
-                health = Mathf.Min(100f, health + healPerSecond * Time.deltaTime);
+                health = Mathf.Min(100f, health + 2f * Time.deltaTime);
             }
             else
             {
                 health -= wiltPerSecond * Time.deltaTime;
             }
 
-            nutrition = Mathf.Max(0f, nutrition - nutritionDecayPerSecond * Time.deltaTime);
+            nutrition = Mathf.Max(0f, nutrition - 2f * Time.deltaTime);
 
             if (health <= 0f)
+            {
+                Die();
+                return;
+            }
+
+            Refresh();
+        }
+
+        void Refresh()
+        {
+            float t = growth / 100f;
+
+            int last = stages.Count - 1;
+            int stage = IsMature ? last : Mathf.Clamp((int)(t * last), 0, Mathf.Max(0, last - 1));
+            Show(stages[stage]);
+
+            visual.localScale = Vector3.one * (fullScale * Mathf.Lerp(0.5f, 1f, t));
+
+            Tint(Color.Lerp(new Color(0.55f, 0.4f, 0.2f), Color.white, health / 100f));
+        }
+
+        void Die()
+        {
+            dead = true;
+            if (deadModel == null)
             {
                 Destroy(gameObject);
                 return;
             }
+            Show(deadModel);
+            Tint(Color.white);
+            Destroy(gameObject, 4f);
+        }
 
-            visual.localScale = Vector3.one * Mathf.Lerp(0.2f, 1f, growth / 100f);
-            Color healthy = Color.Lerp(youngColor, matureColor, growth / 100f);
-            rend.material.color = Color.Lerp(wiltedColor, healthy, health / 100f);
+        void Show(GameObject model)
+        {
+            if (shown == model) return;
+            shown = model;
+            foreach (GameObject s in stages) s.SetActive(s == model);
+            if (deadModel != null) deadModel.SetActive(deadModel == model);
+        }
+
+        void Tint(Color color)
+        {
+            foreach (Renderer r in renderers) r.material.color = color;
         }
 
         public void AddNutrition(float amount)

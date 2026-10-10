@@ -6,10 +6,8 @@ namespace Yunfan
     public class WateringCan : MonoBehaviour
     {
         public float waterLevel = 100f;
-        public float maxWater = 100f;
         public float drainPerSecond = 5f;
         public float moisturePerSecond = 25f;
-        public float pourAngle = 40f;
         public Transform spoutTip;
         public Transform stream;
 
@@ -25,7 +23,7 @@ namespace Yunfan
 
         void Update()
         {
-            bool pouring = interactable.isSelected && waterLevel > 0f && Vector3.Angle(transform.up, Vector3.up) > pourAngle;
+            bool pouring = interactable.isSelected && waterLevel > 0f && Vector3.Angle(transform.up, Vector3.up) > 40f;
 
             stream.gameObject.SetActive(pouring);
             if (!pouring) return;
@@ -50,7 +48,7 @@ namespace Yunfan
 
         public void Refill()
         {
-            waterLevel = maxWater;
+            waterLevel = 100f;
         }
     }
 }

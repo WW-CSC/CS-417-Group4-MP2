@@ -6,9 +6,9 @@ namespace Yunfan
 {
     public enum ResourceType
     {
-        WheatSeed, CarrotSeed, TomatoSeed,
-        Wheat, Carrot, Tomato, Apple,
-        Stone, Wood, Fiber, Fertilizer, Coin
+        BroccoliSeed, CarrotSeed, CauliflowerSeed, CornSeed, SunflowerSeed,
+        Broccoli, Carrot, Cauliflower, Corn, Sunflower,
+        Apple, Stone, Wood, Fiber, Fertilizer, Coin
     }
 
     public class PlayerResources : MonoBehaviour
@@ -24,10 +24,7 @@ namespace Yunfan
         {
             Instance = this;
             foreach (ResourceType t in Enum.GetValues(typeof(ResourceType)))
-                amounts[t] = 0;
-            amounts[ResourceType.WheatSeed] = startingSeeds;
-            amounts[ResourceType.CarrotSeed] = startingSeeds;
-            amounts[ResourceType.TomatoSeed] = startingSeeds;
+                amounts[t] = t.ToString().EndsWith("Seed") ? startingSeeds : 0;
         }
 
         public int Get(ResourceType type)
@@ -41,7 +38,6 @@ namespace Yunfan
             Changed?.Invoke();
         }
 
-        // Returns false and changes nothing if the player doesn't have enough.
         public bool TrySpend(ResourceType type, int amount)
         {
             if (amounts[type] < amount) return false;
