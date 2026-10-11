@@ -83,7 +83,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!114 &8932191377816452841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,7 +340,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Yunfan.Tool
   type: 2
-  requireHeld: 1
 --- !u!1001 &671547351369422775
 PrefabInstance:
   m_ObjectHideFlags: 0

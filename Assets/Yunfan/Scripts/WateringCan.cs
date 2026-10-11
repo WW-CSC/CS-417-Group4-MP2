@@ -39,6 +39,9 @@ namespace Yunfan
                     GameObject go = grid.Get(cell, GridLayer.Ground);
                     if (go != null && go.TryGetComponent(out SoilPlot soil))
                         soil.AddWater(moisturePerSecond * Time.deltaTime);
+                    GameObject obj = grid.Get(cell, GridLayer.Object);
+                    if (obj != null && obj.TryGetComponent(out Sprinkler sprinkler))
+                        sprinkler.AddWater(moisturePerSecond * Time.deltaTime);
                 }
             }
 

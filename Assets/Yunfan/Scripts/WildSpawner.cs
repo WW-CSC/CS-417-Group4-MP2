@@ -12,12 +12,17 @@ namespace Yunfan
         public GameObject weedPrefab;
         public float weedSpawnInterval = 15f;
         public int maxWeeds = 12;
+        public GameObject padPrefab;
+        public Vector2Int[] padCells;
 
         GridManager grid;
 
         void Start()
         {
             grid = GetComponent<GridManager>();
+
+            foreach (Vector2Int padCell in padCells)
+                grid.Place(padPrefab, padCell, GridLayer.Ground);
 
             foreach (GameObject prefab in wildPrefabs)
                 for (int i = 0; i < countEach; i++)

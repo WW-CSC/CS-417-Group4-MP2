@@ -13,19 +13,22 @@ namespace Yunfan
     public class Tool : MonoBehaviour
     {
         public ToolType type;
-        public bool requireHeld = true;
 
         XRBaseInteractable interactable;
+        Collider head;
 
         void Awake()
         {
             interactable = GetComponentInParent<XRBaseInteractable>();
+            head = GetComponent<Collider>();
+
+            head.isTrigger = false;
+            interactable.selectEntered.AddListener(_ => head.isTrigger = true);
+            interactable.selectExited.AddListener(_ => head.isTrigger = false);
         }
 
         void OnTriggerEnter(Collider other)
         {
-            if (requireHeld && interactable != null && !interactable.isSelected) return;
-
             IToolTarget target = other.GetComponentInParent<IToolTarget>();
             if (target != null) target.OnToolHit(this);
         }
