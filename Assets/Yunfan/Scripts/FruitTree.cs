@@ -33,5 +33,11 @@ namespace Yunfan
             fruit = Mathf.Min(100f, fruit + fruitPerSecond * Time.deltaTime);
             if (fruit >= 100f) apple.SetActive(true);
         }
+
+        public void Water(float amount)
+        {
+            if (apple.activeSelf) return;
+            fruit = Mathf.Min(100f, fruit + amount * 0.4f);
+        }
     }
 }

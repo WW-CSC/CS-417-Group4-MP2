@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7522591445725411810}
   - component: {fileID: 366667516166144097}
+  - component: {fileID: -7185036504865871906}
   m_Layer: 0
   m_Name: Sprinkler
   m_TagString: Untagged
@@ -50,6 +51,23 @@ MonoBehaviour:
   waterReserve: 70
   head: {fileID: 1330750172101458466}
   waterLevel: {fileID: 2317476142135060376}
+--- !u!114 &-7185036504865871906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 835912519919362138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a877c924ab612fc45b14f82cb3f7e5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Yunfan.Popup
+  id: sprinkler
+  message: Sprinkler|Waters the 4 soil plots next to it|Refill it with the watering
+    can
+  showOnGrab: 0
+  height: 1
 --- !u!1 &1084110854716744958
 GameObject:
   m_ObjectHideFlags: 0

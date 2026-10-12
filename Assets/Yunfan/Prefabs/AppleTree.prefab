@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 549045527285939210}
   - component: {fileID: 2580642399905240469}
   - component: {fileID: 8145856544448451097}
+  - component: {fileID: -8101327444774040516}
   m_Layer: 0
   m_Name: AppleTree
   m_TagString: Untagged
@@ -90,6 +91,23 @@ MonoBehaviour:
   fruit: 0
   fruitPerSecond: 3
   apple: {fileID: 8548140294404874223}
+--- !u!114 &-8101327444774040516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883213695252249308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a877c924ab612fc45b14f82cb3f7e5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Yunfan.Popup
+  id: tree
+  message: Apple tree|Grab ripe apples, water it to grow them faster|Chop it with
+    the axe for wood
+  showOnGrab: 0
+  height: 1.7
 --- !u!1 &8548140294404874223
 GameObject:
   m_ObjectHideFlags: 0

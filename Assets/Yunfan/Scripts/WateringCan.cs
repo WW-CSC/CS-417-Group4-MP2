@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -10,6 +11,7 @@ namespace Yunfan
         public float moisturePerSecond = 25f;
         public Transform spoutTip;
         public Transform stream;
+        public TMP_Text label;
 
         GridManager grid;
         XRBaseInteractable interactable;
@@ -23,6 +25,12 @@ namespace Yunfan
 
         void Update()
         {
+            label.text = "Water " + Mathf.CeilToInt(waterLevel) + "%";
+            label.transform.position = transform.position + Vector3.up * 0.25f;
+            if (Camera.main != null)
+                label.transform.rotation = Quaternion.LookRotation(
+                    label.transform.position - Camera.main.transform.position);
+
             bool pouring = interactable.isSelected && waterLevel > 0f && Vector3.Angle(transform.up, Vector3.up) > 40f;
 
             stream.gameObject.SetActive(pouring);
@@ -36,12 +44,17 @@ namespace Yunfan
                 length = hit.distance;
                 if (grid.WorldToCell(hit.point, out Vector2Int cell))
                 {
-                    GameObject go = grid.Get(cell, GridLayer.Ground);
-                    if (go != null && go.TryGetComponent(out SoilPlot soil))
-                        soil.AddWater(moisturePerSecond * Time.deltaTime);
+                    float amount = moisturePerSecond * Time.deltaTime;
+
+                    GameObject ground = grid.Get(cell, GridLayer.Ground);
+                    if (ground != null && ground.TryGetComponent(out SoilPlot soil))
+                        soil.AddWater(amount);
+
                     GameObject obj = grid.Get(cell, GridLayer.Object);
                     if (obj != null && obj.TryGetComponent(out Sprinkler sprinkler))
-                        sprinkler.AddWater(moisturePerSecond * Time.deltaTime);
+                        sprinkler.AddWater(amount);
+                    if (obj != null && obj.TryGetComponent(out FruitTree tree))
+                        tree.Water(amount);
                 }
             }
 

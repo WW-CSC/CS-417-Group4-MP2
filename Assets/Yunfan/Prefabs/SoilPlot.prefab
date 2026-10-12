@@ -122,6 +122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3110504842439417650}
   - component: {fileID: 6981322767618882166}
+  - component: {fileID: -6940672412669036219}
   m_Layer: 0
   m_Name: SoilPlot
   m_TagString: Untagged
@@ -162,3 +163,19 @@ MonoBehaviour:
   dryPerSecond: 1
   dryColor: {r: 0.55, g: 0.4, b: 0.25, a: 1}
   wetColor: {r: 0.22, g: 0.13, b: 0.07, a: 1}
+--- !u!114 &-6940672412669036219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5418064348562424555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a877c924ab612fc45b14f82cb3f7e5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Yunfan.Popup
+  id: soil
+  message: Soil plot|Dries over time (lighter = drier)|Plant seeds here
+  showOnGrab: 0
+  height: 0.6

@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 9087827896630185696}
   - component: {fileID: 7092491485061452652}
   - component: {fileID: 6568838646966104956}
+  - component: {fileID: -8024643741749084211}
   m_Layer: 0
   m_Name: Crop_Sunflower
   m_TagString: Untagged
@@ -107,14 +108,27 @@ MonoBehaviour:
   nutrition: 0
   growPerSecond: 2.5
   wiltPerSecond: 5
-  healPerSecond: 2
-  nutritionDecayPerSecond: 2
-  deadLingerSeconds: 4
   yieldType: 9
   yieldAmount: 2
   fullScale: 0.5
-  startScale: 0.5
-  wiltedTint: {r: 0.55, g: 0.4, b: 0.2, a: 1}
+--- !u!114 &-8024643741749084211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386676354549111583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a877c924ab612fc45b14f82cb3f7e5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Yunfan.Popup
+  id: crop
+  message: Crop|Grows while the soil is wet, dies if dry too long|Fertilizer speeds
+    up growth|Green ball above = fertilizer boost, shrinks as it wears off|Harvest
+    with the sickle when it bears produce
+  showOnGrab: 0
+  height: 0.9
 --- !u!1001 &91219956972525158
 PrefabInstance:
   m_ObjectHideFlags: 0

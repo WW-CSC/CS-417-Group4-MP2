@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6729129620965933807}
   - component: {fileID: 5811995904310099763}
   - component: {fileID: 1736913675992257695}
+  - component: {fileID: 3089506637509354148}
   m_Layer: 0
   m_Name: Boulder
   m_TagString: Untagged
@@ -71,6 +72,22 @@ MonoBehaviour:
   durability: 3
   piecePrefab: {fileID: 7877173195102055044, guid: a33f65e1272430a4ab1f35d4075b38b4, type: 3}
   pieceCount: 3
+--- !u!114 &3089506637509354148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5016596106073246694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a877c924ab612fc45b14f82cb3f7e5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Yunfan.Popup
+  id: boulder
+  message: Boulder|Hit it 3 times with the hammer|Grab the stones to collect them
+  showOnGrab: 0
+  height: 1
 --- !u!1001 &5918228517246744841
 PrefabInstance:
   m_ObjectHideFlags: 0

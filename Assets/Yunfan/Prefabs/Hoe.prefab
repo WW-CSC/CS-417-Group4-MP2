@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 3646346365650171259}
   - component: {fileID: 489444248469464342}
   - component: {fileID: 504230249885530548}
+  - component: {fileID: 3721034396426771584}
   m_Layer: 0
   m_Name: Hoe
   m_TagString: Untagged
@@ -319,6 +320,22 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &3721034396426771584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7729367872323202521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a877c924ab612fc45b14f82cb3f7e5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Yunfan.Popup
+  id: hoe
+  message: Hoe|Hit bare ground to till a soil plot
+  showOnGrab: 1
+  height: 0.4
 --- !u!1 &8188584432853459167
 GameObject:
   m_ObjectHideFlags: 0

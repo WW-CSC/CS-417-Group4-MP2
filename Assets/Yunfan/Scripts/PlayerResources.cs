@@ -25,6 +25,7 @@ namespace Yunfan
             Instance = this;
             foreach (ResourceType t in Enum.GetValues(typeof(ResourceType)))
                 amounts[t] = t.ToString().EndsWith("Seed") ? startingSeeds : 0;
+            amounts[ResourceType.Fertilizer] = 2;
         }
 
         public int Get(ResourceType type)

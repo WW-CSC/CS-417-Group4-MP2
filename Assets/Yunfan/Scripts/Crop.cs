@@ -16,6 +16,7 @@ namespace Yunfan
         public float fullScale = 0.5f;
 
         Transform visual;
+        Transform nutritionMarker;
         readonly List<GameObject> stages = new();
         GameObject deadModel;
         GameObject shown;
@@ -37,6 +38,12 @@ namespace Yunfan
             }
             stages.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
             renderers = visual.GetComponentsInChildren<Renderer>(true);
+
+            nutritionMarker = GameObject.CreatePrimitive(PrimitiveType.Sphere).transform;
+            Destroy(nutritionMarker.GetComponent<Collider>());
+            nutritionMarker.SetParent(transform, false);
+            nutritionMarker.localPosition = Vector3.up * 0.6f;
+            nutritionMarker.GetComponent<Renderer>().material.color = new Color(0.3f, 1f, 0.3f);
         }
 
         void Start()
@@ -62,7 +69,7 @@ namespace Yunfan
 
             if (soil.moisture > 0f)
             {
-                float boost = 1f + nutrition / 100f;
+                float boost = 1f + 2 * nutrition / 100f;
                 growth = Mathf.Min(100f, growth + growPerSecond * boost * Time.deltaTime);
                 health = Mathf.Min(100f, health + 2f * Time.deltaTime);
             }
@@ -93,11 +100,15 @@ namespace Yunfan
             visual.localScale = Vector3.one * (fullScale * Mathf.Lerp(0.5f, 1f, t));
 
             Tint(Color.Lerp(new Color(0.55f, 0.4f, 0.2f), Color.white, health / 100f));
+
+            nutritionMarker.gameObject.SetActive(nutrition > 0.5f);
+            nutritionMarker.localScale = Vector3.one * Mathf.Lerp(0.04f, 0.12f, nutrition / 100f);
         }
 
         void Die()
         {
             dead = true;
+            nutritionMarker.gameObject.SetActive(false);
             if (deadModel == null)
             {
                 Destroy(gameObject);
