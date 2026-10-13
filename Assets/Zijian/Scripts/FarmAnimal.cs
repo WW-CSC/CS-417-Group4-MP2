@@ -1,0 +1,104 @@
+using UnityEngine;
+
+namespace Zijian
+{
+    public enum AnimalKind { Cow, Chicken, Sheep }
+
+    public sealed class FarmAnimal : MonoBehaviour
+    {
+        [SerializeField] AnimalKind kind;
+        [SerializeField, Range(0, 100)] float nutrition = 70;
+        [SerializeField, Range(0, 100)] float hydration = 75;
+        [SerializeField, Range(0, 100)] float production;
+        [SerializeField, Range(0, 100)] float health = 70;
+        [SerializeField, Min(0)] float nutritionLossPerSecond = .9f;
+        [SerializeField, Min(0)] float hydrationLossPerSecond = 1.1f;
+        [SerializeField, Min(0)] float productionPerSecond = 5;
+        FarmResources resources;
+
+        public AnimalKind Kind => kind;
+        public float Nutrition => nutrition;
+        public float Hydration => hydration;
+        public float Production => production;
+        public float Health => health;
+        public bool Ready => production >= 100;
+        public bool CanFeed => resources != null && nutrition < 99.99f && resources.Amount(FarmResource.Feed) > 0;
+        public bool CanWater => resources != null && hydration < 99.99f && resources.Amount(FarmResource.Water) > 0;
+        public bool CanCollect => resources != null && Ready;
+        public string LastAction { get; private set; } = "Keep me fed and watered.";
+        public FarmResource Product => kind switch
+        {
+            AnimalKind.Cow => FarmResource.Milk,
+            AnimalKind.Chicken => FarmResource.Eggs,
+            _ => FarmResource.Wool
+        };
+        public string ProductionStat => kind switch
+        {
+            AnimalKind.Cow => "MilkReadiness",
+            AnimalKind.Chicken => "EggReadiness",
+            _ => "WoolGrowth"
+        };
+
+        public void Initialize(FarmResources owner) { resources = owner; }
+
+        void Update()
+        {
+            // Preview animals remain uninitialized. Only the spawned instances simulate.
+            if (resources != null) Advance(Time.deltaTime);
+        }
+
+        public void Advance(float seconds)
+        {
+            if (seconds <= 0 || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;
+            // Explicit Euler integration: next value = current value + rate * elapsed seconds.
+            // Split at a supply-depletion boundary so a long frame cannot produce without care.
+            float suppliedSeconds = nutrition > 0 && hydration > 0 ? seconds : 0;
+            if (nutritionLossPerSecond > 0) suppliedSeconds = Mathf.Min(suppliedSeconds, nutrition / nutritionLossPerSecond);
+            if (hydrationLossPerSecond > 0) suppliedSeconds = Mathf.Min(suppliedSeconds, hydration / hydrationLossPerSecond);
+            nutrition = Mathf.Clamp(nutrition - nutritionLossPerSecond * seconds, 0, 100);
+            hydration = Mathf.Clamp(hydration - hydrationLossPerSecond * seconds, 0, 100);
+            production = Mathf.Clamp(production + productionPerSecond * suppliedSeconds, 0, 100);
+            if (nutrition <= 0 || hydration <= 0) health = Mathf.Max(0, health - seconds * .25f);
+        }
+
+        public bool Feed()
+        {
+            if (!CanFeed || !resources.TrySpend(FarmResource.Feed, 1)) return false;
+            nutrition = Mathf.Min(100, nutrition + 30);
+            LastAction = "Fed: nutrition +30, feed -1.";
+            return true;
+        }
+
+        public bool GiveWater()
+        {
+            if (!CanWater || !resources.TrySpend(FarmResource.Water, 1)) return false;
+            hydration = Mathf.Min(100, hydration + 35);
+            LastAction = "Watered: hydration +35, water -1.";
+            return true;
+        }
+
+        public bool Collect()
+        {
+            if (!CanCollect) return false;
+            resources.Add(Product, 1);
+            production = 0;
+            LastAction = Product + " +1. Production starts again.";
+            return true;
+        }
+
+        public bool ReceiveFeed(float amount)
+        {
+            if (resources == null || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount) || nutrition >= 100) return false;
+            nutrition = Mathf.Min(100, nutrition + amount);
+            LastAction = "Feed pellet received: nutrition increased.";
+            return true;
+        }
+        public bool ReceiveMedicine(float amount)
+        {
+            if (resources == null || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount) || health >= 100) return false;
+            health = Mathf.Min(100, health + amount);
+            LastAction = "Medicine received: health increased.";
+            return true;
+        }
+    }
+}
