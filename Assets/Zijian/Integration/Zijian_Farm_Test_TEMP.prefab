@@ -120,10 +120,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1216860354650217062}
-  - {fileID: 6004763581934769761}
-  - {fileID: 40617965403632811}
   - {fileID: 706595296332172620}
+  - {fileID: 1216860354650217062}
+  - {fileID: 40617965403632811}
+  - {fileID: 8938400439494605146}
+  - {fileID: 6004763581934769761}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4223067401671673237
@@ -656,6 +657,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6278391241352741549, guid: 929c4ee9234f0f34590cd0e6f87aa124, type: 3}
   m_PrefabInstance: {fileID: 5170831224770369739}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6465772313689132914
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6135153473271116920}
+    m_Modifications:
+    - target: {fileID: 2661129935620733587, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_Name
+      value: Zijian Farm Land
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+--- !u!4 &8938400439494605146 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2715840441591952936, guid: 6593afcbdeaf8c44194d116e2b762a55, type: 3}
+  m_PrefabInstance: {fileID: 6465772313689132914}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7530440995010081844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -668,9 +731,21 @@ PrefabInstance:
       propertyPath: resources
       value: 
       objectReference: {fileID: 3603444344590008855}
+    - target: {fileID: 3066856722316758426, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.875
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991964228245865051, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.875
+      objectReference: {fileID: 0}
     - target: {fileID: 4926995322589793279, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
       propertyPath: m_Name
       value: Zijian Farm Workshop
+      objectReference: {fileID: 0}
+    - target: {fileID: 5784068877841710795, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.875
       objectReference: {fileID: 0}
     - target: {fileID: 7499001340438020255, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
       propertyPath: m_LocalPosition.x

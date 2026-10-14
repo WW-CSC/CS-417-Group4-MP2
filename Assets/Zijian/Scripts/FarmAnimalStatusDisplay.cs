@@ -10,7 +10,7 @@ namespace Zijian
         Collider animalCollider;
         Canvas carePanel;
         RectTransform display;
-        readonly Image[] icons = new Image[3];
+        readonly Image[] icons = new Image[4];
         Camera viewer;
         int lastMask = -1;
 
@@ -23,8 +23,9 @@ namespace Zijian
             var ready = Resources.Load<Sprite>("Zijian/StatusIcons/" + animal.Product);
             var food = Resources.Load<Sprite>("Zijian/StatusIcons/Feed");
             var water = Resources.Load<Sprite>("Zijian/StatusIcons/Water");
+            var health = Resources.Load<Sprite>("Zijian/StatusIcons/Health");
             var shineMaterial = Resources.Load<Material>("Zijian/StatusIcons/ReadyShine");
-            if (ready == null || food == null || water == null || shineMaterial == null)
+            if (ready == null || food == null || water == null || health == null || shineMaterial == null)
             {
                 Debug.LogError("Animal status sprites or ready-product shine material are missing.", this);
                 enabled = false;
@@ -34,13 +35,14 @@ namespace Zijian
             var go = new GameObject("AnimalStatus", typeof(RectTransform), typeof(Canvas));
             display = go.GetComponent<RectTransform>();
             display.SetParent(transform, false);
-            display.sizeDelta = new Vector2(330, 110);
+            display.sizeDelta = new Vector2(440, 110);
             display.localScale = Vector3.one * .003f;
             go.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
             icons[0] = Icon("ReadyIcon", ready);
             icons[0].material = shineMaterial;
             icons[1] = Icon("FoodIcon", food);
             icons[2] = Icon("WaterIcon", water);
+            icons[3] = Icon("HealthIcon", health);
             go.SetActive(false);
         }
 
@@ -60,7 +62,7 @@ namespace Zijian
         void LateUpdate()
         {
             if (display == null || animal == null) return;
-            int mask = (animal.Ready ? 1 : 0) | (animal.Nutrition <= 0 ? 2 : 0) | (animal.Hydration <= 0 ? 4 : 0);
+            int mask = (animal.Ready ? 1 : 0) | (animal.Nutrition <= 0 ? 2 : 0) | (animal.Hydration <= 0 ? 4 : 0) | (animal.Health <= 30 ? 8 : 0);
             bool visible = mask != 0 && carePanel != null && !carePanel.gameObject.activeInHierarchy;
             display.gameObject.SetActive(visible);
             if (!visible) return;
