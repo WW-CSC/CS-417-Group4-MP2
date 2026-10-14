@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
 
-public class Stat : MonoBehaviour
+[Serializable]
+public class Stat 
 {
     public string name;
     public float value = 100f;
