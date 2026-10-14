@@ -48,7 +48,7 @@ GameObject:
   - component: {fileID: 6747335210626129126}
   - component: {fileID: 3518356424550184426}
   m_Layer: 0
-  m_Name: Yunfan_root
+  m_Name: Yunfan_Farm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
