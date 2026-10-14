@@ -21,7 +21,8 @@ namespace Zijian
         public float Hydration => hydration;
         public float Production => production;
         public float Health => health;
-        public bool Ready => production >= 100;
+        public bool Ready => health > 0 && production >= 100;
+        public float ProductionMultiplier => health <= 0 ? 0 : nutrition <= 0 || hydration <= 0 ? .5f : 1;
         public bool CanFeed => resources != null && nutrition < 99.99f && resources.Amount(FarmResource.Feed) > 0;
         public bool CanWater => resources != null && hydration < 99.99f && resources.Amount(FarmResource.Water) > 0;
         public bool CanCollect => resources != null && Ready;
@@ -51,14 +52,20 @@ namespace Zijian
         {
             if (seconds <= 0 || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;
             // Explicit Euler integration: next value = current value + rate * elapsed seconds.
-            // Split at a supply-depletion boundary so a long frame cannot produce without care.
+            // Split at need depletion: full production beforehand, half afterward.
             float suppliedSeconds = nutrition > 0 && hydration > 0 ? seconds : 0;
             if (nutritionLossPerSecond > 0) suppliedSeconds = Mathf.Min(suppliedSeconds, nutrition / nutritionLossPerSecond);
             if (hydrationLossPerSecond > 0) suppliedSeconds = Mathf.Min(suppliedSeconds, hydration / hydrationLossPerSecond);
             nutrition = Mathf.Clamp(nutrition - nutritionLossPerSecond * seconds, 0, 100);
             hydration = Mathf.Clamp(hydration - hydrationLossPerSecond * seconds, 0, 100);
-            production = Mathf.Clamp(production + productionPerSecond * suppliedSeconds, 0, 100);
-            if (nutrition <= 0 || hydration <= 0) health = Mathf.Max(0, health - seconds * .25f);
+            float deprivedSeconds = seconds - suppliedSeconds;
+            health = Mathf.Max(0, health - deprivedSeconds * .25f);
+            if (health <= 0)
+            {
+                production = 0;
+                return;
+            }
+            production = Mathf.Clamp(production + productionPerSecond * (suppliedSeconds + deprivedSeconds * .5f), 0, 100);
         }
 
         public bool Feed()
@@ -96,6 +103,7 @@ namespace Zijian
         public bool ReceiveMedicine(float amount)
         {
             if (resources == null || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount) || health >= 100) return false;
+            if (health <= 0) production = 0;
             health = Mathf.Min(100, health + amount);
             LastAction = "Medicine received: health increased.";
             return true;

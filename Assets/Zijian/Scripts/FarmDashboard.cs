@@ -344,9 +344,10 @@ namespace Zijian
                 c.health.text="Health   "+a.Health.ToString("F0")+" / 100";
                 SetBar(c.nutritionBar,a.Nutrition); SetBar(c.hydrationBar,a.Hydration); SetBar(c.productionBar,a.Production);
                 SetBar(c.healthBar,a.Health);
-                c.status.text=a.Ready?"Ready to collect":a.Nutrition<=0 || a.Hydration<=0?"Needs care":"Producing "+a.Product.ToString().ToLowerInvariant();
-                c.status.color=a.Ready?Green:a.Nutrition<=0 || a.Hydration<=0?new Color(.75f,.28f,.18f):Ink;
-                c.feedback.text = resources.Amount(FarmResource.Feed) == 0 || resources.Amount(FarmResource.Water) == 0
+                c.status.text=a.Health<=0?"No production: needs medicine":a.Ready?"Ready to collect":a.ProductionMultiplier<1?"Producing at 50%":"Producing "+a.Product.ToString().ToLowerInvariant();
+                c.status.color=a.Health<=0?new Color(.75f,.28f,.18f):a.Ready?Green:a.ProductionMultiplier<1?new Color(.75f,.28f,.18f):Ink;
+                c.feedback.text = a.Health <= 0 ? "Use medicine to recover; readiness is zero."
+                    : resources.Amount(FarmResource.Feed) == 0 || resources.Amount(FarmResource.Water) == 0
                     ? "Out of supplies? Visit the FEED or WATER refill."
                     : a.LastAction;
             }
