@@ -253,7 +253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Statted
   stats:
   - name: Remaining
-    value: 100
+    value: 120
     min: 0
     max: 100
 --- !u!114 &6900752329965294610
@@ -268,8 +268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93e498a7938b88b4d8384f5b462a9883, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Harvestable
-  resourceGiven: Iron Ore
-  resourcePerHit: 1
+  resourceGiven: Copper Ore
+  resourcePerHit: 3
   damagePerHit: 20
   spawner: {fileID: 0}
   sourcePrefab: {fileID: 0}

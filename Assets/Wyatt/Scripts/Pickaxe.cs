@@ -23,7 +23,7 @@ public class Pickaxe : MonoBehaviour
     {
         float speed = c.relativeVelocity.magnitude;
         if (Time.time < nextAllowed || speed < minHitSpeed) return;
-        var h = c.collider.GetComponentInParent<Harvestable>();
+        var h = c.collider.GetComponentInParent<IHittable>();
         if (h == null) return;
         Debug.Log($"Trage Found)");
         nextAllowed = Time.time + cooldown;

@@ -268,8 +268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93e498a7938b88b4d8384f5b462a9883, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Harvestable
-  resourceGiven: Iron Ore
+  resourceGiven: Zinc Ore
   resourcePerHit: 1
-  damagePerHit: 20
+  damagePerHit: 25
   spawner: {fileID: 0}
   sourcePrefab: {fileID: 0}

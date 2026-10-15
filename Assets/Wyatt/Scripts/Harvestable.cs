@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Statted))]
-public class Harvestable : MonoBehaviour
+public class Harvestable : MonoBehaviour, IHittable
 {
     public string resourceGiven = "Iron Ore";
     public int resourcePerHit = 1;
