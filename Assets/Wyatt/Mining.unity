@@ -3593,7 +3593,7 @@ MonoBehaviour:
   respawn: 1
   minRespawnDelay: 20
   maxRespawnDelay: 40
-  respawnInPlace: 1
+  respawnInPlace: 0
 --- !u!1001 &209745649
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13810,7 +13810,7 @@ MonoBehaviour:
   respawn: 1
   minRespawnDelay: 20
   maxRespawnDelay: 40
-  respawnInPlace: 1
+  respawnInPlace: 0
 --- !u!1001 &1138975859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17638,8 +17638,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 18
+  m_fontSizeBase: 18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -17677,7 +17677,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -72.302155, y: -33.826733, z: -74.209305, w: -202.50392}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -19205,10 +19205,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourcePanel
   label: {fileID: 1439423337}
+  columns: 2
   resourceNames:
   - Iron Ore
   - Coal
   - Copper Ore
+  - Gold Ore
+  - Zinc Ore
+  - Tin Ore
+  - Tin Ingots
+  - Zinc Ingots
+  - Gold Ingots
+  - Brass Ingots
+  - Gold Coins
   - Iron Ingot
   - Copper Ingot
   - Rubble
@@ -25455,7 +25464,7 @@ MonoBehaviour:
   respawn: 1
   minRespawnDelay: 20
   maxRespawnDelay: 40
-  respawnInPlace: 1
+  respawnInPlace: 0
 --- !u!1001 &1949698352
 PrefabInstance:
   m_ObjectHideFlags: 0

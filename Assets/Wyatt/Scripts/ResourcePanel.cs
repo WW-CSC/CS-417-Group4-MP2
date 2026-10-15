@@ -1,13 +1,12 @@
-using System.Linq;
-using System.Resources;
+using System.Text;
 using TMPro;
 using UnityEngine;
 
-// Attach to a TextMeshPro text on a world-space canvas parented to the wrist.
 public class ResourcePanel : MonoBehaviour
 {
     public TMP_Text label;
-    public string[] resourceNames = { "Iron Ore", "Coal", "Copper Ore", "Gold Ore", "Zinc Ore", "Tin Ore", "Tin Ingots", "Zinc Ingots", "Gold Ingots", "Brass Ingots", "Gold Coins", "Iron Ingot",
+    public int columns = 2;
+   public string[] resourceNames = { "Iron Ore", "Coal", "Copper Ore", "Gold Ore", "Zinc Ore", "Tin Ore", "Tin Ingots", "Zinc Ingots", "Gold Ingots", "Brass Ingots", "Gold Coins", "Iron Ingot",
                                       "Copper Ingot", "Rubble", "Pickaxe", "Sword" };
 
     void Start()
@@ -18,8 +17,18 @@ public class ResourcePanel : MonoBehaviour
 
     void Refresh()
     {
-        // Listing every resource, even at 0, keeps all of them visible in the video.
-        label.text = string.Join("\n",
-            resourceNames.Select(r => $"{r}: {ResourceManager.Instance.Get(r)}"));
+        var sb = new StringBuilder();
+
+        for (int i = 0; i < resourceNames.Length; i++)
+        {
+            int col = i % columns;
+
+            if (col == 0 && i > 0) sb.Append('\n');                       
+            if (col > 0) sb.Append($"<pos={col * 100 / columns}%>"); 
+
+            sb.Append($"{resourceNames[i]}: {ResourceManager.Instance.Get(resourceNames[i])}");
+        }
+
+        label.text = sb.ToString();
     }
 }
