@@ -7,7 +7,7 @@ using UnityEngine;
 public class ResourcePanel : MonoBehaviour
 {
     public TMP_Text label;
-    public string[] resourceNames = { "Iron Ore", "Coal", "Copper Ore", "Iron Ingot",
+    public string[] resourceNames = { "Iron Ore", "Coal", "Copper Ore", "Gold Ore", "Zinc Ore", "Tin Ore", "Tin Ingots", "Zinc Ingots", "Gold Ingots", "Brass Ingots", "Gold Coins", "Iron Ingot",
                                       "Copper Ingot", "Rubble", "Pickaxe", "Sword" };
 
     void Start()

@@ -21,11 +21,11 @@ public class Pickaxe : MonoBehaviour
 
     void OnCollisionEnter(Collision c)
     {
+        float speed = c.relativeVelocity.magnitude;
         if (Time.time < nextAllowed || speed < minHitSpeed) return;
-
         var h = c.collider.GetComponentInParent<Harvestable>();
         if (h == null) return;
-
+        Debug.Log($"Trage Found)");
         nextAllowed = Time.time + cooldown;
         h.Hit();
     }
