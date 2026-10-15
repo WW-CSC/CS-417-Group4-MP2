@@ -12,7 +12,8 @@ public class Animal : MonoBehaviour
     public float distanceToGoal;
     public int reward = 10;
     public string lootName = "Pelt";
-    public int lootAmount = 1;            
+    public int lootAmount = 1;
+    public float fenceCheckDistance = 1f;            
 
     [Header("References")]
     public Goal goal;
@@ -37,21 +38,44 @@ public class Animal : MonoBehaviour
         toGoal.y = 0f;
         distanceToGoal = toGoal.magnitude;
 
-        if (distanceToGoal > attackRange)
+        if (distanceToGoal <= attackRange)
         {
-            Vector3 velocity = toGoal.normalized * speed;
-            transform.position += velocity * Time.deltaTime;
-            transform.rotation = Quaternion.LookRotation(toGoal);
+            TryAttack(goal.TakeDamage);
+            return;
         }
-        else
+
+        Vector3 dir = toGoal.normalized;
+        transform.rotation = Quaternion.LookRotation(dir);
+
+        Fence fence = FenceAhead(dir);
+        if (fence != null)
         {
-            attackCooldown -= Time.deltaTime;
-            if (attackCooldown <= 0f)
-            {
-                goal.TakeDamage(damage);
-                attackCooldown = attackInterval;
-            }
+            TryAttack(fence.TakeDamage);
+            return;
         }
+
+        transform.position += dir * speed * Time.deltaTime;
+    }
+
+    void TryAttack(System.Action<float> hit)
+    {
+        attackCooldown -= Time.deltaTime;
+        if (attackCooldown <= 0f)
+        {
+            hit(damage);
+            attackCooldown = attackInterval;
+        }
+    }
+
+    Fence FenceAhead(Vector3 dir)
+    {
+        Vector3 probe = transform.position + Vector3.up * 0.5f + dir * fenceCheckDistance;
+        foreach (Collider c in Physics.OverlapSphere(probe, 0.5f))
+        {
+            Fence f = c.GetComponentInParent<Fence>();
+            if (f != null) return f;
+        }
+        return null;
     }
 
     public void TakeDamage(float amount)

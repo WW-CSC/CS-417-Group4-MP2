@@ -232,13 +232,14 @@ MonoBehaviour:
   maxHealth: 30
   health: 0
   speed: 1
-  damage: 5
+  damage: 3
   attackInterval: 2
   attackCooldown: 0
   distanceToGoal: 0
   reward: 10
   lootName: Pelt
   lootAmount: 1
+  fenceCheckDistance: 1
   goal: {fileID: 0}
   attackRange: 2
   healthBar: {fileID: 8639113582539917969}
