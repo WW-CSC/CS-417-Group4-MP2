@@ -16,6 +16,7 @@ public class ResourceManager : MonoBehaviour
 
     public void Add(string res, int n)
     {
+        Debug.Log($"Resource added: '{res}' x{n}");
         amounts[res] = Get(res) + n;
         Changed?.Invoke(res, amounts[res]);
     }

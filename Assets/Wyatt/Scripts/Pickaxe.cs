@@ -25,7 +25,6 @@ public class Pickaxe : MonoBehaviour
         if (Time.time < nextAllowed || speed < minHitSpeed) return;
         var h = c.collider.GetComponentInParent<IHittable>();
         if (h == null) return;
-        Debug.Log($"Trage Found)");
         nextAllowed = Time.time + cooldown;
         h.Hit();
     }

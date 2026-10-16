@@ -107,6 +107,8 @@ public class CraftingStation : MonoBehaviour
     void UpdateBar()
     {
         if (progressBar == null) return;
+        var rend = progressBar.GetComponent<Renderer>();
+        if (rend != null) rend.material.color = Color.Lerp(Color.red, Color.green, progress.Normalized);
         var s = barFullScale;
         s.x = Mathf.Max(0.001f, barFullScale.x * progress.Normalized);
         progressBar.localScale = s;

@@ -10,6 +10,7 @@ public class Torch : MonoBehaviour
     public float maxIntensity = 3f;
     public float burnRate = 1f;        // Oil lost per second
     public float brightnessSpeed = 50f;
+    public GameObject flame;
 
     public string fuelResource = "Coal";
     public int fuelCost = 1;
@@ -24,7 +25,6 @@ public class Torch : MonoBehaviour
         brightness = s.Get("Brightness");
         if (oil == null || brightness == null)
         {
-            Debug.LogError($"{name} needs stats called 'Oil' and 'Brightness' on its Statted component.", this);
             enabled = false;
         }
     }
@@ -33,6 +33,11 @@ public class Torch : MonoBehaviour
     {
         if (oil.value > 0f) oil.Add(-burnRate * Time.deltaTime);
 
+        if (oil.value == 0f) {
+            flame.SetActive(false);
+        }else{
+            flame.SetActive(true);
+        }
         float target = oil.value > 0f ? 100f : 0f;
         brightness.Set(Mathf.MoveTowards(brightness.value, target, brightnessSpeed * Time.deltaTime));
 
