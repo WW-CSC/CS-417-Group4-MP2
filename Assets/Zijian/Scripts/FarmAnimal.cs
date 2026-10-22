@@ -59,13 +59,24 @@ namespace Zijian
             nutrition = Mathf.Clamp(nutrition - nutritionLossPerSecond * seconds, 0, 100);
             hydration = Mathf.Clamp(hydration - hydrationLossPerSecond * seconds, 0, 100);
             float deprivedSeconds = seconds - suppliedSeconds;
-            health = Mathf.Max(0, health - deprivedSeconds * .25f);
+            // Hunger and thirst affect production only. External hazards own damage timing.
             if (health <= 0)
             {
                 production = 0;
                 return;
             }
             production = Mathf.Clamp(production + productionPerSecond * (suppliedSeconds + deprivedSeconds * .5f), 0, 100);
+        }
+
+        /// <summary>Called by a pest's collision/trigger handler after its attack cooldown.</summary>
+        public bool TakeDamage(float amount)
+        {
+            // Ignore preview animals and invalid damage; keep Health owned by this component.
+            if (resources == null || !isActiveAndEnabled || health <= 0 || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount)) return false;
+            health = Mathf.Max(0, health - amount);
+            if (health <= 0) production = 0;
+            LastAction = health <= 0 ? "Injured: production stopped. Use medicine to recover." : "Animal injured: use medicine to restore health.";
+            return true;
         }
 
         public bool Feed()
