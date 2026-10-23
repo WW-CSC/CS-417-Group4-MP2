@@ -5,7 +5,6 @@ namespace Yunfan
     public class SprinklerPad : MonoBehaviour, IToolTarget
     {
         public GameObject sprinklerPrefab;
-        public GameObject label;
         public int stoneCost = 2;
         public int woodCost = 2;
 
@@ -30,7 +29,6 @@ namespace Yunfan
             res.TrySpend(ResourceType.Stone, stoneCost);
             res.TrySpend(ResourceType.Wood, woodCost);
             grid.Place(sprinklerPrefab, cell, GridLayer.Object);
-            label.SetActive(false);
             if (Progression.Instance != null) Progression.Instance.SprinklerBuilt();
         }
     }
