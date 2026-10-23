@@ -16,6 +16,8 @@ namespace Yunfan
         GridManager grid;
         XRBaseInteractable interactable;
 
+        bool emptyTilted;
+
         void Awake()
         {
             grid = GetComponentInParent<GridManager>();
@@ -31,7 +33,12 @@ namespace Yunfan
                 label.transform.rotation = Quaternion.LookRotation(
                     label.transform.position - Camera.main.transform.position);
 
-            bool pouring = interactable.isSelected && waterLevel > 0f && Vector3.Angle(transform.up, Vector3.up) > 40f;
+            bool tilted = interactable.isSelected && Vector3.Angle(transform.up, Vector3.up) > 40f;
+            bool pouring = tilted && waterLevel > 0f;
+
+            bool nowEmptyTilted = tilted && waterLevel <= 0f;
+            if (nowEmptyTilted && !emptyTilted) Hint.Show(transform, "The can is empty\nDip it in the canal to refill", 0.45f);
+            emptyTilted = nowEmptyTilted;
 
             stream.gameObject.SetActive(pouring);
             if (!pouring) return;
