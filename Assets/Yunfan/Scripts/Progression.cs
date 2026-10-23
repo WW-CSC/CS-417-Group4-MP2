@@ -32,7 +32,7 @@ namespace Yunfan
         public bool RanchHelp { get; private set; }
         public int Harvests { get; private set; }
 
-        bool t2, t3, t4;
+        bool t2, t3, t4, t5;
         int coins, stone, wood, fiber;
 
         WildSpawner spawner;
@@ -155,11 +155,15 @@ namespace Yunfan
         // T5: first sprinkler built -> Ranch Help
         public void SprinklerBuilt()
         {
-            if (!t3 || RanchHelp) return;
-            RanchHelp = true;
+            if (!t3 || t5) return;
+            t5 = true;
             Reveal("Ranch Help",
                 "Your farm and the ranch now work together: animal medicine heals crops, ranch water fills sprinklers, and the Market buys Milk, Eggs and Wool.",
-                null);
+                () =>
+                {
+                    RanchHelp = true;
+                    UnlocksChanged?.Invoke();
+                });
             RefreshGoals();
         }
 
@@ -174,11 +178,11 @@ namespace Yunfan
                 sb.AppendLine($"Earn {CoinGoal} Coin ({Mathf.Min(coins, CoinGoal)}/{CoinGoal})");
             if (MarketOpen && !t3)
                 sb.AppendLine($"Collect {StoneGoal} Stone + {WoodGoal} Wood ({Mathf.Min(stone, StoneGoal)}/{StoneGoal}, {Mathf.Min(wood, WoodGoal)}/{WoodGoal})");
-            if (t3 && !RanchHelp)
+            if (t3 && !t5)
                 sb.AppendLine("Build a sprinkler on the grey pad");
             if (!t4)
                 sb.AppendLine($"Collect {FiberGoal} Fiber ({Mathf.Min(fiber, FiberGoal)}/{FiberGoal})");
-            if (t2 && RanchHelp && t4)
+            if (t2 && t5 && t4)
                 sb.AppendLine("All goals complete!");
 
             goalText.text = sb.ToString();
