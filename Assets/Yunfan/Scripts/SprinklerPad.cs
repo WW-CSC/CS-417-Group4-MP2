@@ -30,6 +30,7 @@ namespace Yunfan
             res.TrySpend(ResourceType.Wood, woodCost);
             grid.Place(sprinklerPrefab, cell, GridLayer.Object);
             if (Progression.Instance != null) Progression.Instance.SprinklerBuilt();
+            if (Achievements.Instance != null) Achievements.Instance.SprinklerBuilt();
         }
     }
 }

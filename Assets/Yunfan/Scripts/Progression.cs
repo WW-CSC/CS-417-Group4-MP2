@@ -19,6 +19,7 @@ namespace Yunfan
         public GameObject fertilizerBin;
         public TMP_Text goalText;
         public GameObject cardPrefab;
+        public GameObject practiceRock;
 
         const int HarvestGoal = 2;
         const int CoinGoal = 15;
@@ -27,12 +28,14 @@ namespace Yunfan
         const int FiberGoal = 3;
         const float RevealDelay = 3f;
         const float CardTime = 5f;
+        const int TipAmount = 5;
 
         public bool MarketOpen { get; private set; }
         public bool RanchHelp { get; private set; }
         public int Harvests { get; private set; }
 
         bool t2, t3, t4, t5;
+        bool firstSale;
         int coins, stone, wood, fiber;
 
         WildSpawner spawner;
@@ -62,7 +65,7 @@ namespace Yunfan
         void Start()
         {
             PlayerResources.Instance.Added += OnAdded;
-            goalText.gameObject.SetActive(false);
+            RefreshGoals();
         }
 
         void OnDestroy()
@@ -86,6 +89,13 @@ namespace Yunfan
                 case ResourceType.Wood: wood += amount; break;
                 case ResourceType.Fiber: fiber += amount; break;
             }
+            if (type == ResourceType.Coin && !firstSale)
+            {
+                firstSale = true;
+                PlayerResources.Instance.Add(ResourceType.Coin, TipAmount);
+                Hint.ShowAt(market.transform.position + Vector3.up * 1.6f,
+                    $"Your first sale! Here's a {TipAmount} Coin tip\nUse it to buy something you want!");
+            }
             CheckThresholds();
         }
 
@@ -104,12 +114,13 @@ namespace Yunfan
                         broccoliBag.SetActive(true);
                     });
                 Reveal("Hammer & Axe",
-                    "Swing the hammer at boulders to break them into Stone, and the axe at trees to chop them into Wood. Grab the pieces to collect them.",
+                    "Swing the hammer at boulders to break them into Stone, and the axe at trees to chop them into Wood. Try the hammer on the small cracked rock next to it!",
                     () =>
                     {
                         Unlock(ResourceType.Stone, ResourceType.Wood);
                         hammer.SetActive(true);
                         axe.SetActive(true);
+                        practiceRock.SetActive(true);
                     });
             }
 
@@ -169,8 +180,6 @@ namespace Yunfan
 
         void RefreshGoals()
         {
-            if (!MarketOpen && !t4) return;
-
             var sb = new StringBuilder("<b>Next Goal</b>\n");
             if (!MarketOpen)
                 sb.AppendLine($"Harvest {HarvestGoal} crops ({Mathf.Min(Harvests, HarvestGoal)}/{HarvestGoal})");
@@ -191,7 +200,13 @@ namespace Yunfan
 
         void Reveal(string title, string body, Action reveal)
         {
-            cards.Enqueue((title, body, reveal));
+            cards.Enqueue(("Unlocked: " + title, body, reveal));
+            if (!showingCards) StartCoroutine(ShowCards());
+        }
+
+        public void Announce(string title, string body)
+        {
+            cards.Enqueue((title, body, null));
             if (!showingCards) StartCoroutine(ShowCards());
         }
 
@@ -219,7 +234,7 @@ namespace Yunfan
 
             GameObject card = Instantiate(cardPrefab, cam.position + forward * 1.5f, Quaternion.LookRotation(forward));
             card.GetComponentInChildren<TMP_Text>().text =
-                $"<size=160%><color=#FFD84D><b>Unlocked: {title}</b></color></size>\n{body}";
+                $"<size=160%><color=#FFD84D><b>{title}</b></color></size>\n{body}";
             return card;
         }
     }
