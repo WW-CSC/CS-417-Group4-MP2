@@ -139,7 +139,14 @@ namespace Yunfan
 
         public void OnToolHit(Tool tool)
         {
-            if (tool.type != ToolType.Sickle || !IsMature) return;
+            if (tool.type != ToolType.Sickle || dead) return;
+
+            if (!IsMature)
+            {
+                Hint.Show(transform, "Not ripe yet, still growing\nKeep the soil wet and come back later", 0.8f);
+                return;
+            }
+
             PlayerResources.Instance.Add(yieldType, yieldAmount);
             Destroy(gameObject);
         }

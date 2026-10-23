@@ -11,7 +11,12 @@ namespace Yunfan
 
         public void OnToolHit(Tool hitBy)
         {
-            if (hitBy.type != tool) return;
+            if (hitBy.type != tool)
+            {
+                if (tool == ToolType.Hammer) Hint.Show(transform, "Too hard to break with this tool\nUse the hammer", 0.8f);
+                else Hint.Show(transform, "Too thick to cut with this tool\nUse the axe", 1.5f);
+                return;
+            }
 
             durability -= 1f;
             transform.localScale *= 0.9f;

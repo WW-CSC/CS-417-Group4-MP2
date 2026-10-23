@@ -32,8 +32,10 @@ namespace Yunfan
         void Press()
         {
             PlayerResources res = PlayerResources.Instance;
+            int have = res.Get(recipe.input);
             bool ok = res.TrySpend(recipe.input, recipe.inputAmount);
             if (ok) res.Add(recipe.output, recipe.outputAmount);
+            else Hint.Show(transform, $"Not enough {recipe.input} ({have}/{recipe.inputAmount})\n{HowToGet(recipe.input)}", 0.3f);
 
             capRenderer.material.color = ok ? Color.green : Color.red;
             cap.localPosition = capRest + Vector3.down * 0.02f;
@@ -48,6 +50,22 @@ namespace Yunfan
 
             capRenderer.material.color = normalColor;
             cap.localPosition = capRest;
+        }
+
+        static string HowToGet(ResourceType type)
+        {
+            string name = type.ToString();
+            if (name.EndsWith("Seed")) return "Buy seeds with Coin here";
+            return type switch
+            {
+                ResourceType.Coin => "Sell crops here to earn Coin",
+                ResourceType.Apple => "Water the apple tree and pick its apples",
+                ResourceType.Wood => "Chop trees with the axe",
+                ResourceType.Stone => "Break boulders with the hammer",
+                ResourceType.Fiber => "Cut weeds with the sickle",
+                ResourceType.Fertilizer => "Trade 2 Fiber for Fertilizer here",
+                _ => "Grow and harvest " + name + " on your farm",
+            };
         }
     }
 }

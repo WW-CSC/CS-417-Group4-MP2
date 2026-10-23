@@ -13,6 +13,7 @@ namespace Yunfan
         public float height = 1f;
 
         static readonly HashSet<string> shown = new();
+        const float AboveHint = 0.45f;
 
         TextMeshPro text;
         float timer;
@@ -70,7 +71,13 @@ namespace Yunfan
 
         void Follow()
         {
-            text.transform.position = transform.position + Vector3.up * height;
+            Vector3 pos = transform.position + Vector3.up * height;
+
+            foreach (Transform hint in Hint.Showing)
+                if (hint != null && Vector3.Distance(hint.position, pos) < 1f)
+                    pos = hint.position + Vector3.up * AboveHint;
+
+            text.transform.position = pos;
             text.transform.rotation = Quaternion.LookRotation(
                 text.transform.position - Camera.main.transform.position);
         }
