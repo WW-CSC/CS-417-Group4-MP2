@@ -8,6 +8,7 @@ namespace Yunfan
     {
         const float Duration = 2.5f;
         const float Cooldown = 2f;
+        const float SandboxDuration = 6f;
 
         static readonly Dictionary<string, float> lastShown = new();
         static readonly Dictionary<Transform, Hint> active = new();
@@ -45,6 +46,16 @@ namespace Yunfan
             hint.text.text = message;
             hint.timer = Duration;
             hint.Follow();
+        }
+
+        public static void ShowAt(Vector3 position, string message)
+        {
+            Transform anchor = new GameObject("HintAnchor").transform;
+            anchor.position = position;
+            Destroy(anchor.gameObject, SandboxDuration);
+
+            Show(anchor, message, 0f);
+            if (active.TryGetValue(anchor, out Hint hint)) hint.timer = SandboxDuration;
         }
 
         void Build()
