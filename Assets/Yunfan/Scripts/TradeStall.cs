@@ -25,6 +25,7 @@ namespace Yunfan
     public class TradeStall : MonoBehaviour
     {
         public CraftButton buttonPrefab;
+        readonly List<CraftButton> buttons = new();
         public int columns = 7;
 
         public List<Recipe> recipes = new()
@@ -48,15 +49,39 @@ namespace Yunfan
 
         void Start()
         {
+            foreach (Recipe r in recipes)
+            {
+                CraftButton button = Instantiate(buttonPrefab, transform);
+                button.Setup(r);
+                buttons.Add(button);
+            }
+
+            if (Progression.Instance != null) Progression.Instance.UnlocksChanged += Layout;
+            Layout();
+        }
+
+        void OnDestroy()
+        {
+            if (Progression.Instance != null) Progression.Instance.UnlocksChanged -= Layout;
+        }
+
+        void Layout()
+        {
+            int shown = 0;
             for (int i = 0; i < recipes.Count; i++)
             {
-                int row = i / columns;
-                int col = i % columns;
+                Recipe r = recipes[i];
+                bool visible = Progression.Instance == null
+                    || (Progression.Instance.IsUnlocked(r.input) && Progression.Instance.IsUnlocked(r.output));
 
-                CraftButton button = Instantiate(buttonPrefab, transform);
-                button.transform.localPosition = new Vector3(
+                buttons[i].gameObject.SetActive(visible);
+                if (!visible) continue;
+
+                int row = shown / columns;
+                int col = shown % columns;
+                buttons[i].transform.localPosition = new Vector3(
                     (col - (columns - 1) / 2f) * 0.4f, 0f, -row * 0.35f);
-                button.Setup(recipes[i]);
+                shown++;
             }
         }
     }

@@ -38,6 +38,20 @@ namespace Yunfan
         WildSpawner spawner;
         readonly Queue<(string title, string body, Action reveal)> cards = new();
         bool showingCards;
+        readonly HashSet<ResourceType> unlocked = new()
+        {
+            ResourceType.CarrotSeed, ResourceType.Carrot, ResourceType.Apple, ResourceType.Fiber
+        };
+
+        public event Action UnlocksChanged;
+
+        public bool IsUnlocked(ResourceType type) => unlocked.Contains(type);
+
+        void Unlock(params ResourceType[] types)
+        {
+            foreach (ResourceType t in types) unlocked.Add(t);
+            UnlocksChanged?.Invoke();
+        }
 
         void Awake()
         {
@@ -83,10 +97,20 @@ namespace Yunfan
                 MarketOpen = true;
                 Reveal("Market",
                     "Your trading stall. Press a button to make a trade: sell crops for Coin, or spend Coin on seeds. Broccoli seeds are now in stock.",
-                    () => { market.SetActive(true); broccoliBag.SetActive(true); });
+                    () =>
+                    {
+                        Unlock(ResourceType.Coin, ResourceType.BroccoliSeed, ResourceType.Broccoli);
+                        market.SetActive(true);
+                        broccoliBag.SetActive(true);
+                    });
                 Reveal("Hammer & Axe",
                     "Swing the hammer at boulders to break them into Stone, and the axe at trees to chop them into Wood. Grab the pieces to collect them.",
-                    () => { hammer.SetActive(true); axe.SetActive(true); });
+                    () =>
+                    {
+                        Unlock(ResourceType.Stone, ResourceType.Wood);
+                        hammer.SetActive(true);
+                        axe.SetActive(true);
+                    });
             }
 
             // T2: earn 15 Coin -> 3 more seed bags
@@ -95,7 +119,12 @@ namespace Yunfan
                 t2 = true;
                 Reveal("New Seeds",
                     "Cauliflower, Corn and Sunflower seed bags are ready. Touch a soil plot with a bag to plant. Pricier seeds sell for more Coin.",
-                    () => { foreach (GameObject bag in lateSeedBags) bag.SetActive(true); });
+                    () =>
+                    {
+                        Unlock(ResourceType.CauliflowerSeed, ResourceType.CornSeed, ResourceType.SunflowerSeed,
+                               ResourceType.Cauliflower, ResourceType.Corn, ResourceType.Sunflower);
+                        foreach (GameObject bag in lateSeedBags) bag.SetActive(true);
+                    });
             }
 
             // T3: collect 2 Stone + 2 Wood -> sprinkler build pad
@@ -113,7 +142,11 @@ namespace Yunfan
                 t4 = true;
                 Reveal("Fertilizer",
                     "Grab the barrel to get a fertilizer ball (uses 1 Fertilizer). Touch it on a crop to boost its Nutrition so it grows faster.",
-                    () => fertilizerBin.SetActive(true));
+                    () =>
+                    {
+                        Unlock(ResourceType.Fertilizer);
+                        fertilizerBin.SetActive(true);
+                    });
             }
 
             RefreshGoals();
