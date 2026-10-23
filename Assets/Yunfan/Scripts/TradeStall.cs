@@ -11,11 +11,23 @@ namespace Yunfan
         public ResourceType output;
         public int outputAmount;
 
+        [System.NonSerialized] public bool fromRanch;
+        [System.NonSerialized] public Zijian.FarmResource ranchInput;
+
         public Recipe() { }
 
         public Recipe(ResourceType input, int inputAmount, ResourceType output, int outputAmount)
         {
             this.input = input;
+            this.inputAmount = inputAmount;
+            this.output = output;
+            this.outputAmount = outputAmount;
+        }
+
+        public Recipe(Zijian.FarmResource ranchInput, int inputAmount, ResourceType output, int outputAmount)
+        {
+            fromRanch = true;
+            this.ranchInput = ranchInput;
             this.inputAmount = inputAmount;
             this.output = output;
             this.outputAmount = outputAmount;
@@ -49,6 +61,9 @@ namespace Yunfan
 
         void Start()
         {
+            recipes.Add(new Recipe(Zijian.FarmResource.Milk, 1, ResourceType.Coin, 3));
+            recipes.Add(new Recipe(Zijian.FarmResource.Eggs, 1, ResourceType.Coin, 2));
+            recipes.Add(new Recipe(Zijian.FarmResource.Wool, 1, ResourceType.Coin, 4));
             foreach (Recipe r in recipes)
             {
                 CraftButton button = Instantiate(buttonPrefab, transform);
@@ -71,8 +86,9 @@ namespace Yunfan
             for (int i = 0; i < recipes.Count; i++)
             {
                 Recipe r = recipes[i];
-                bool visible = Progression.Instance == null
-                    || (Progression.Instance.IsUnlocked(r.input) && Progression.Instance.IsUnlocked(r.output));
+                Progression p = Progression.Instance;
+                bool visible = p == null
+                    || ((r.fromRanch ? p.RanchHelp : p.IsUnlocked(r.input)) && p.IsUnlocked(r.output));
 
                 buttons[i].gameObject.SetActive(visible);
                 if (!visible) continue;
