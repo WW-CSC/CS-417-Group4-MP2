@@ -95,6 +95,15 @@ namespace Zijian
             return true;
         }
 
+        /// <summary>Accept water supplied by an external container, without spending farm inventory.</summary>
+        public bool ReceiveWater(float amount)
+        {
+            if (resources == null || !isActiveAndEnabled || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount) || hydration >= 99.99f) return false;
+            hydration = Mathf.Min(100, hydration + amount);
+            LastAction = "Watering can received: hydration increased.";
+            return true;
+        }
+
         public bool Collect()
         {
             if (!CanCollect) return false;
