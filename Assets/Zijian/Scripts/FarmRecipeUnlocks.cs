@@ -13,19 +13,21 @@ namespace Zijian
         [SerializeField] Yunfan.PlayerResources crops;
         [SerializeField] GameObject unlockCardPrefab;
         readonly long[] collected = new long[4]; // milk, eggs, wool, carrots
-        readonly bool[] queued = new bool[6];
-        readonly bool[] unlocked = new bool[6];
+        readonly bool[] queued = new bool[8];
+        readonly bool[] unlocked = new bool[8];
         readonly Queue<int> pending = new();
-        static readonly string[] Names = { "Cheese", "Butter", "Mayonnaise", "Yarn", "Meal", "Carrot Feed" };
-        static readonly string[] Recipes = { "2 Milk -> 1 Cheese", "1 Milk -> 1 Butter", "2 Eggs -> 1 Mayonnaise", "2 Wool -> 1 Yarn", "1 Milk + 1 Eggs -> 1 Meal", "1 Carrot -> 2 Feed" };
+        static readonly string[] Names = { "Cheese", "Butter", "Mayonnaise", "Yarn", "Meal", "Carrot Feed", "Carrot Mash", "Medicine" };
+        static readonly string[] Recipes = { "2 Milk -> 1 Cheese", "1 Milk -> 1 Butter", "2 Eggs -> 1 Mayonnaise", "2 Wool -> 1 Yarn", "1 Milk + 1 Eggs -> 1 Meal", "1 Carrot -> 2 Feed", "2 Carrots + 1 Milk -> 5 Feed", "An animal was injured. Grab a free medicine dose and touch an animal to restore 20 HP." };
         bool started, showing;
         GameObject card;
         public string Announcement { get; private set; } = "";
         public bool IsUnlocked(int recipe) => recipe >= 0 && recipe < unlocked.Length && unlocked[recipe];
+        public bool MedicineUnlocked => IsUnlocked(7);
 
         void OnEnable()
         {
             if (farm != null) farm.Added += OnFarmAdded;
+            if (farm != null) farm.AnimalDamaged += OnAnimalDamaged;
             if (crops != null) crops.Added += OnCropAdded;
             if (started) BeginReveals();
         }
@@ -40,6 +42,7 @@ namespace Zijian
         void OnDisable()
         {
             if (farm != null) farm.Added -= OnFarmAdded;
+            if (farm != null) farm.AnimalDamaged -= OnAnimalDamaged;
             if (crops != null) crops.Added -= OnCropAdded;
             StopAllCoroutines(); showing = false;
             if (card != null) Destroy(card);
@@ -57,6 +60,11 @@ namespace Zijian
             collected[3] += amount;
             if (started) Evaluate();
         }
+        void OnAnimalDamaged()
+        {
+            QueueIf(7, true);
+            if (started) BeginReveals();
+        }
         void Evaluate()
         {
             // Acquisition totals never decrease when ingredients are spent or traded.
@@ -66,6 +74,7 @@ namespace Zijian
             QueueIf(3, collected[2] >= 2);
             QueueIf(4, collected[0] >= 1 && collected[1] >= 1);
             QueueIf(5, collected[3] >= 1);
+            QueueIf(6, collected[3] >= 2 && collected[0] >= 1);
             BeginReveals();
         }
         void QueueIf(int recipe, bool reached)
@@ -83,13 +92,14 @@ namespace Zijian
             while (pending.Count > 0)
             {
                 int recipe = pending.Peek();
-                Announcement = "NEW RECIPE: " + Names[recipe] + "\n" + Recipes[recipe];
+                string title = recipe == 7 ? "Animal injured - Medicine unlocked!" : "New recipe unlocked: " + Names[recipe];
+                Announcement = title + "\n" + Recipes[recipe];
                 var view = Camera.main != null ? Camera.main.transform : transform;
                 var forward = Vector3.ProjectOnPlane(view.forward, Vector3.up).normalized;
                 if (forward.sqrMagnitude < .01f) forward = Vector3.forward;
                 // Use Yunfan's card style, below his own announcements so both stay readable.
                 card = Instantiate(unlockCardPrefab, view.position + forward * 1.6f + Vector3.down * .65f, Quaternion.LookRotation(forward));
-                card.GetComponentInChildren<TMP_Text>().text = "<size=140%><color=#FFD84D><b>New recipe unlocked: " + Names[recipe] + "</b></color></size>\n" + Recipes[recipe] + "\nAvailable at the farm workshop after this reveal.";
+                card.GetComponentInChildren<TMP_Text>().text = "<size=140%><color=#FFD84D><b>" + title + "</b></color></size>\n" + Recipes[recipe] + "\nAvailable at the farm workshop after this reveal.";
                 yield return new WaitForSeconds(3f);
                 unlocked[recipe] = true; pending.Dequeue();
                 yield return new WaitForSeconds(2f);

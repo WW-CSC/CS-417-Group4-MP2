@@ -15,6 +15,8 @@ namespace Zijian
         [SerializeField, Min(0)] int wool;
         [SerializeField, Min(0)] int cheese, butter, mayonnaise, yarn, meal;
         public event Action<FarmResource, int> Added;
+        public event Action AnimalDamaged;
+        internal void NotifyAnimalDamaged() => AnimalDamaged?.Invoke();
 
         public int Amount(FarmResource resource) => resource switch
         {
