@@ -1358,6 +1358,14 @@ PrefabInstance:
       propertyPath: resources
       value: 
       objectReference: {fileID: 1236266177}
+    - target: {fileID: 807435878114924326, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+      propertyPath: carrotStation
+      value: 
+      objectReference: {fileID: 1876672450}
+    - target: {fileID: 807435878114924326, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+      propertyPath: recipeUnlocks
+      value: 
+      objectReference: {fileID: 1876672453}
     - target: {fileID: 3066856722316758426, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.875
@@ -1651,6 +1659,7 @@ GameObject:
   - component: {fileID: 1876672451}
   - component: {fileID: 1876672450}
   - component: {fileID: 1876672452}
+  - component: {fileID: 1876672453}
   m_Layer: 0
   m_Name: Farm Connections Panel
   m_TagString: Untagged
@@ -1673,6 +1682,7 @@ MonoBehaviour:
   crops: {fileID: 1196326743}
   farm: {fileID: 1236266177}
   itemRestore: {fileID: 1876672452}
+  recipeUnlocks: {fileID: 1876672453}
 --- !u!4 &1876672451
 Transform:
   m_ObjectHideFlags: 0
@@ -1704,6 +1714,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zijian.YunfanItemRestore
   cropFarm: {fileID: 1196326745}
+--- !u!114 &1876672453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876672449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a991acc6805d30242a3af7333e004306, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Zijian.FarmRecipeUnlocks
+  farm: {fileID: 1236266177}
+  crops: {fileID: 1196326743}
+  unlockCardPrefab: {fileID: 593608340983437158, guid: a693fc859e3938645a2de981fb71fb00, type: 3}
 --- !u!1001 &2014886982
 PrefabInstance:
   m_ObjectHideFlags: 0

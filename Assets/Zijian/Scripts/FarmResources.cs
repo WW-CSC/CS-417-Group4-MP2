@@ -14,6 +14,7 @@ namespace Zijian
         [SerializeField, Min(0)] int eggs;
         [SerializeField, Min(0)] int wool;
         [SerializeField, Min(0)] int cheese, butter, mayonnaise, yarn, meal;
+        public event Action<FarmResource, int> Added;
 
         public int Amount(FarmResource resource) => resource switch
         {
@@ -41,6 +42,7 @@ namespace Zijian
         {
             if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
             Set(resource, checked(Amount(resource) + amount));
+            Added?.Invoke(resource, amount);
         }
 
         public bool RefillSupply(FarmResource resource)
