@@ -40,7 +40,11 @@ namespace Zijian
             _ => "WoolGrowth"
         };
 
-        public void Initialize(FarmResources owner) { resources = owner; }
+        public void Initialize(FarmResources owner, bool startAtFullHealth = false)
+        {
+            resources = owner;
+            if (startAtFullHealth) health = 100;
+        }
 
         void Update()
         {
@@ -73,9 +77,11 @@ namespace Zijian
         {
             // Ignore preview animals and invalid damage; keep Health owned by this component.
             if (resources == null || !isActiveAndEnabled || health <= 0 || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount)) return false;
+            float previousHealth = health;
             health = Mathf.Max(0, health - amount);
             if (health <= 0) production = 0;
             LastAction = health <= 0 ? "Injured: production stopped. Use medicine to recover." : "Animal injured: use medicine to restore health.";
+            if (health < previousHealth) resources.NotifyAnimalDamaged();
             return true;
         }
 

@@ -716,6 +716,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1158305808409273009, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
+      propertyPath: startAtFullHealth
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1985093392770759680, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.162
@@ -743,6 +747,14 @@ PrefabInstance:
     - target: {fileID: 1985093392770759680, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774179296381176608, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
+      propertyPath: startAtFullHealth
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696346693679595769, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
+      propertyPath: startAtFullHealth
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5668266542428042470, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1363,6 +1375,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1876672450}
     - target: {fileID: 807435878114924326, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+      propertyPath: medicineLabel
+      value: 
+      objectReference: {fileID: 1313124504}
+    - target: {fileID: 807435878114924326, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
       propertyPath: recipeUnlocks
       value: 
       objectReference: {fileID: 1876672453}
@@ -1427,6 +1443,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+--- !u!1 &1313124504 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5950531831782550158, guid: 2518667a97c69ef4ab3676239d4bbbd5, type: 3}
+  m_PrefabInstance: {fileID: 1313124503}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1477948660
 GameObject:
   m_ObjectHideFlags: 0
