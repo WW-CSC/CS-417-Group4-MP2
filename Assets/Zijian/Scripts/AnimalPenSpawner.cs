@@ -8,6 +8,7 @@ namespace Zijian
         [SerializeField] GameObject editModePreview;
         [SerializeField] FarmResources resources;
         [SerializeField] bool startAtFullHealth;
+        [SerializeField] bool speciesNutrition;
         [SerializeField] Vector2 xRange = new Vector2(-.5f, .15f);
         [SerializeField] Vector2 zRange = new Vector2(.2f, .65f);
         public FarmAnimal Current { get; private set; }
@@ -31,7 +32,7 @@ namespace Zijian
             Current.name = animalPrefab.name + " (Spawned)";
             Current.transform.localPosition = SpawnLocalPosition;
             Current.transform.localRotation = Quaternion.Euler(0, Random.Range(-12f, 12f), 0);
-            Current.Initialize(resources, startAtFullHealth);
+            Current.Initialize(resources, startAtFullHealth, speciesNutrition);
         }
     }
 }

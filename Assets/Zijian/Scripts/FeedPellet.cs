@@ -9,7 +9,7 @@ namespace Zijian
         {
             if (consumed) return;
             var animal = other.GetComponentInParent<FarmAnimal>();
-            if (animal == null || !animal.ReceiveFeed(25)) return;
+            if (animal == null || !animal.ReceiveFeed(animal.FeedPelletNutrition)) return;
             consumed = true; GetComponent<Rigidbody>().detectCollisions = false; Destroy(gameObject);
         }
     }

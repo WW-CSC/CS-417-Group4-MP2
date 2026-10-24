@@ -15,6 +15,15 @@ namespace Zijian
         [SerializeField, Min(0)] float hydrationLossPerSecond = 1.1f;
         [SerializeField, Min(0)] float productionPerSecond = 5;
         FarmResources resources;
+        bool useSpeciesNutrition;
+
+        public float FeedPelletNutrition => useSpeciesNutrition ? SpeciesNutrition : 25;
+        float SpeciesNutrition => kind switch
+        {
+            AnimalKind.Cow => 25,
+            AnimalKind.Chicken => 45,
+            _ => 35
+        };
 
         public AnimalKind Kind => kind;
         public float Nutrition => nutrition;
@@ -40,9 +49,10 @@ namespace Zijian
             _ => "WoolGrowth"
         };
 
-        public void Initialize(FarmResources owner, bool startAtFullHealth = false)
+        public void Initialize(FarmResources owner, bool startAtFullHealth = false, bool speciesNutrition = false)
         {
             resources = owner;
+            useSpeciesNutrition = speciesNutrition;
             if (startAtFullHealth) health = 100;
         }
 
@@ -88,8 +98,10 @@ namespace Zijian
         public bool Feed()
         {
             if (!CanFeed || !resources.TrySpend(FarmResource.Feed, 1)) return false;
-            nutrition = Mathf.Min(100, nutrition + 30);
-            LastAction = "Fed: nutrition +30, feed -1.";
+            float amount = useSpeciesNutrition ? SpeciesNutrition : 30;
+            float gained = Mathf.Min(amount, 100 - nutrition);
+            nutrition = Mathf.Min(100, nutrition + amount);
+            LastAction = $"Fed: nutrition +{gained:0.#}, feed -1.";
             return true;
         }
 
@@ -122,8 +134,9 @@ namespace Zijian
         public bool ReceiveFeed(float amount)
         {
             if (resources == null || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount) || nutrition >= 100) return false;
+            float gained = Mathf.Min(amount, 100 - nutrition);
             nutrition = Mathf.Min(100, nutrition + amount);
-            LastAction = "Feed pellet received: nutrition increased.";
+            LastAction = $"Feed pellet received: nutrition +{gained:0.#}.";
             return true;
         }
         public bool ReceiveMedicine(float amount)

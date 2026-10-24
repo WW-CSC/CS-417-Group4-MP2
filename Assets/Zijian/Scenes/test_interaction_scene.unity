@@ -720,6 +720,10 @@ PrefabInstance:
       propertyPath: startAtFullHealth
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1158305808409273009, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
+      propertyPath: speciesNutrition
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1985093392770759680, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.162
@@ -752,8 +756,16 @@ PrefabInstance:
       propertyPath: startAtFullHealth
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2774179296381176608, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
+      propertyPath: speciesNutrition
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3696346693679595769, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
       propertyPath: startAtFullHealth
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3696346693679595769, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
+      propertyPath: speciesNutrition
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5668266542428042470, guid: 0e7826d1e09fee2419870d9f18fa5626, type: 3}
