@@ -38,13 +38,19 @@ namespace Zijian
                 Yunfan.Hint.Show(can.transform, "Need 20% water\nTouch the ranch barrel or dip in the canal", .5f);
                 return false;
             }
-            if (!animal.ReceiveWater(35f))
+            float hydration = animal.Kind switch
+            {
+                AnimalKind.Cow => 25f,
+                AnimalKind.Chicken => 45f,
+                _ => 35f
+            };
+            if (!animal.ReceiveWater(hydration))
             {
                 Yunfan.Hint.Show(animal.transform, "Animal cannot drink right now\nIf already full, try another animal", .8f);
                 return false;
             }
             can.waterLevel -= 20f;
-            Yunfan.Hint.Show(animal.transform, "+35 Hydration\nWatering can -20%", .8f);
+            Yunfan.Hint.Show(animal.transform, $"{animal.Kind}: +{hydration} Hydration\nWatering can -20%", .8f);
             return true;
         }
 
