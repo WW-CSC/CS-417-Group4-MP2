@@ -1162,6 +1162,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 283499634}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2665384282482503648, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1196326747}
     - targetCorrespondingSourceObject: {fileID: 208593525138661339, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -1211,6 +1214,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8321779049906150955, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
   m_PrefabInstance: {fileID: 1196326742}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1196326746 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2665384282482503648, guid: 29e2c6e0044d8b046836ddbcce9e7cc2, type: 3}
+  m_PrefabInstance: {fileID: 1196326742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1196326747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1196326746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e594d04b3562a41825b04d5815bfec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Zijian.YunfanHoeAnimalContact
 --- !u!1 &1221404246
 GameObject:
   m_ObjectHideFlags: 0
