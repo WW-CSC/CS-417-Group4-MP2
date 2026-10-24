@@ -1,0 +1,58 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Zijian
+{
+    public sealed class YunfanCarrotFeedStation : MonoBehaviour
+    {
+        [SerializeField] Yunfan.PlayerResources crops;
+        [SerializeField] FarmResources farm;
+        [SerializeField] YunfanItemRestore itemRestore;
+        Text status;
+        string message = "Harvest carrots with Yunfan's sickle, then convert them here.";
+        float nextRefresh;
+
+        void Start()
+        {
+            if (crops == null || farm == null) { Debug.LogError("Carrot station needs both inventories.", this); enabled = false; return; }
+            var board = FarmWorldUI.Board(transform, "CarrotFeedMenu", new Vector2(720, 500), .0025f);
+            FarmWorldUI.Label(board.transform, "Title", "FARM CONNECTIONS", 30, new Vector2(20, 435), new Vector2(700, 490));
+            FarmWorldUI.Button(board.transform, "Convert", "Convert 1 Carrot to 2 Feed", new Vector2(20, 345), new Vector2(700, 420), () => Convert());
+            var restoreButton = FarmWorldUI.Button(board.transform, "Restore", "Restore Available Tools & Seed Bags", new Vector2(20, 255), new Vector2(700, 330), RestoreItems);
+            restoreButton.interactable = itemRestore != null;
+            FarmWorldUI.Label(board.transform, "RestoreHint", "Lost an item? Return it here. Locked items stay hidden.", 22, new Vector2(20, 200), new Vector2(700, 250));
+            status = FarmWorldUI.Label(board.transform, "Status", "", 24, new Vector2(20, 20), new Vector2(700, 195));
+            Refresh();
+        }
+
+        public void RestoreItems()
+        {
+            if (itemRestore == null) return;
+            itemRestore.Restore();
+            message = itemRestore.LastMessage;
+            Refresh();
+        }
+
+        public bool Convert()
+        {
+            if (crops == null || farm == null) return false;
+            if (farm.Amount(FarmResource.Feed) > int.MaxValue - 2) message = "Feed storage is full. Use some feed first.";
+            else if (!crops.TrySpend(Yunfan.ResourceType.Carrot, 1)) message = "Need 1 harvested carrot. Grow, water and harvest one first.";
+            else
+            {
+                farm.Add(FarmResource.Feed, 2);
+                message = "Converted 1 carrot into 2 feed. Use the workshop or animal Feed button.";
+                Refresh();
+                return true;
+            }
+            Refresh();
+            return false;
+        }
+
+        void Update() { if (Time.unscaledTime >= nextRefresh) { nextRefresh = Time.unscaledTime + .2f; Refresh(); } }
+        void Refresh()
+        {
+            if (status != null) status.text = $"Carrots: {crops.Get(Yunfan.ResourceType.Carrot)}   Total feed: {farm.Amount(FarmResource.Feed)}\n\n{message}";
+        }
+    }
+}
