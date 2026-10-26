@@ -139,9 +139,39 @@ namespace Yunfan
 
         public void OnToolHit(Tool tool)
         {
-            if (tool.type != ToolType.Sickle || !IsMature) return;
+            if (tool.type != ToolType.Sickle || dead) return;
+
+            if (!IsMature)
+            {
+                Hint.Show(transform, "Not ripe yet, still growing\nKeep the soil wet and come back later", 0.8f);
+                return;
+            }
+
             PlayerResources.Instance.Add(yieldType, yieldAmount);
             Destroy(gameObject);
+        }
+
+        void OnTriggerEnter(Collider other)
+        {
+            Zijian.MedicineDose dose = other.GetComponentInParent<Zijian.MedicineDose>();
+            if (dose == null || !dose.gameObject.activeSelf) return;
+
+            if (Progression.Instance != null && !Progression.Instance.RanchHelp)
+            {
+                Hint.Show(transform, "Your farm isn't ready for ranch help yet\nBuild a sprinkler first", 0.8f);
+                return;
+            }
+
+            if (dead)
+            {
+                Hint.Show(transform, "Too late, this crop has died\nUse medicine on a living crop instead", 0.8f);
+                return;
+            }
+
+            health = Mathf.Min(100f, health + 40f);
+            Hint.Show(transform, "+40 Health from ranch medicine", 0.8f);
+            dose.gameObject.SetActive(false);
+            Destroy(dose.gameObject);
         }
     }
 }
