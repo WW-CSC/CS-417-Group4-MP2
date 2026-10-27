@@ -48,6 +48,7 @@ public class Harvestable : MonoBehaviour, IHittable
         {
             if (spawner != null)
                 spawner.QueueRespawn(sourcePrefab, transform.position, transform.rotation);
+                ThresholdManager.Count("OreDepleted");
             Destroy(gameObject);
         }
     }

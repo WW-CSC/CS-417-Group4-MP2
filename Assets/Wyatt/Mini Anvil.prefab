@@ -24,7 +24,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1408284008368689593
 Transform:
   m_ObjectHideFlags: 0
@@ -206,6 +206,7 @@ MonoBehaviour:
   progressBar: {fileID: 4059995464915550641}
   statusLabel: {fileID: 2455985808990773439}
   buttonLabels: []
+  counterName: 
 --- !u!114 &8246288926493820755
 MonoBehaviour:
   m_ObjectHideFlags: 0

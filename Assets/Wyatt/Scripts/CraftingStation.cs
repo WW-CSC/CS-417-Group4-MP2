@@ -30,6 +30,7 @@ public class CraftingStation : MonoBehaviour
     public Transform progressBar;      // optional: a thin cube, scaled along X as Progress fills
     public TMP_Text statusLabel;       // optional: shows "Need 2 Iron Ore" etc.
     public TMP_Text[] buttonLabels;    // optional: label i is auto-filled with recipe i's description
+    public string counterName;
 
     Stat progress;
     Recipe current;
@@ -99,6 +100,7 @@ public class CraftingStation : MonoBehaviour
     {
         foreach (var o in current.outputs) ResourceManager.Instance.Add(o.resource, o.amount);
         Say($"{current.recipeName} done!");
+        if (!string.IsNullOrEmpty(counterName)) ThresholdManager.Count(counterName);
         crafting = false;
         current = null;
         progress.Set(0f);
