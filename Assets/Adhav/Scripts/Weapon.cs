@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using TMPro;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 [RequireComponent(typeof(XRGrabInteractable))]
@@ -10,9 +12,15 @@ public class Weapon : MonoBehaviour
     public float fireInterval = 0.5f;
     public float cooldown;
 
+    [Header("Ammo")]
+    public string ammoResource = "Bullets";
+    public int ammoPerShot = 1;
+    [TextArea] public string outOfAmmoMessage = "Out of Bullets!\nTrade at Wyatt's forge for more.";
+
     [Header("References")]
     public Projectile projectilePrefab;
     public Transform muzzle;
+    public TMP_Text messageLabel;
 
     Collider[] myColliders;
 
@@ -20,6 +28,7 @@ public class Weapon : MonoBehaviour
     {
         myColliders = GetComponentsInChildren<Collider>();
         GetComponent<XRGrabInteractable>().activated.AddListener(_ => Fire());
+        if (messageLabel != null) messageLabel.text = "";
     }
 
     void Update()
@@ -32,6 +41,13 @@ public class Weapon : MonoBehaviour
         if (cooldown > 0f || projectilePrefab == null || muzzle == null) return;
         cooldown = fireInterval;
 
+        PlayerResources pr = PlayerResources.Instance;
+        if (pr != null && !pr.Spend(ammoResource, ammoPerShot))
+        {
+            ShowMessage(outOfAmmoMessage);
+            return;
+        }
+
         Projectile p = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
         p.damage = damage;
 
@@ -39,6 +55,20 @@ public class Weapon : MonoBehaviour
         foreach (Collider c in myColliders) Physics.IgnoreCollision(pc, c);
 
         p.GetComponent<Rigidbody>().AddForce(muzzle.forward * projectileSpeed, ForceMode.VelocityChange);
+    }
+
+    void ShowMessage(string msg)
+    {
+        if (messageLabel == null) { Debug.Log(msg); return; }
+        StopAllCoroutines();
+        StartCoroutine(MessageRoutine(msg));
+    }
+
+    IEnumerator MessageRoutine(string msg)
+    {
+        messageLabel.text = msg;
+        yield return new WaitForSeconds(2.5f);
+        messageLabel.text = "";
     }
 
     [ContextMenu("Test: Fire")]
