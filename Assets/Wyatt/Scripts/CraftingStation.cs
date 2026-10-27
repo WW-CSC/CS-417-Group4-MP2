@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 
 [Serializable]
-public class ResourceAmount
+public class RecipeItem
 {
     public string resource = "Iron Ore";
     public int amount = 1;
@@ -14,8 +14,8 @@ public class ResourceAmount
 public class Recipe
 {
     public string recipeName = "Iron Ingot";
-    public List<ResourceAmount> inputs = new List<ResourceAmount>();
-    public List<ResourceAmount> outputs = new List<ResourceAmount>();
+    public List<RecipeItem> inputs = new List<RecipeItem>();
+    public List<RecipeItem> outputs = new List<RecipeItem>();
     public float craftSeconds = 3f;
     public float minFurnaceHeat = 0f;   // 0 = no furnace needed (anvil). >0 = furnace must be this hot.
 }
