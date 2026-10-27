@@ -23,6 +23,7 @@ namespace Zijian
         public string Announcement { get; private set; } = "";
         public bool IsUnlocked(int recipe) => recipe >= 0 && recipe < unlocked.Length && unlocked[recipe];
         public bool MedicineUnlocked => IsUnlocked(7);
+        internal void BindCrops(Yunfan.PlayerResources inventory) => crops = inventory;
 
         void OnEnable()
         {
