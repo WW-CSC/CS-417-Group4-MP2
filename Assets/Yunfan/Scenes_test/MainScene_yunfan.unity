@@ -287,7 +287,7 @@ Transform:
   m_GameObject: {fileID: 84224019}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.25, y: 0.12, z: 6.69}
+  m_LocalPosition: {x: 13.25, y: 0.12, z: 4.83}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -519,7 +519,7 @@ Transform:
   m_GameObject: {fileID: 150432107}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.25, y: 0.11, z: 2.347}
+  m_LocalPosition: {x: 13.25, y: 0.11, z: 4.61}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1381,7 +1381,7 @@ Transform:
   m_GameObject: {fileID: 481209731}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.607, y: 0.11, z: 7.116}
+  m_LocalPosition: {x: 7.61, y: 0.11, z: 6.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2669,7 +2669,6 @@ MonoBehaviour:
     revealText: Bolders hide stone isnide. Smash them to break them apart and collect
       the stone
     revealObjects:
-    - {fileID: 2294562173302161220, guid: 185302ca53f3b694e80a3d9ac863b2ee, type: 3}
     - {fileID: 1351287002}
     onCleared:
       m_PersistentCalls:
@@ -5120,7 +5119,7 @@ Transform:
   m_GameObject: {fileID: 1292373734}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.056, y: 0.11, z: 6.7}
+  m_LocalPosition: {x: 4.06, y: 0.11, z: 5.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6186,7 +6185,7 @@ Transform:
   m_GameObject: {fileID: 1425354892}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.902, y: 0.16, z: 2.493}
+  m_LocalPosition: {x: 0.9, y: 0.16, z: 2.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6207,7 +6206,7 @@ MonoBehaviour:
   entries:
   - prefab: {fileID: 2312193798527065545, guid: cf0e5abb906dc294d8cf2a3ac35b9e9a, type: 3}
     count: 1
-  areaSize: {x: 4, y: 0, z: 2}
+  areaSize: {x: 3.5, y: 0, z: 2}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -7398,7 +7397,7 @@ Transform:
   m_GameObject: {fileID: 1633423171}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.607, y: 0.09, z: 2.347}
+  m_LocalPosition: {x: 7.61, y: 0.09, z: 3.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8151,7 +8150,7 @@ Transform:
   m_GameObject: {fileID: 1717406451}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.902, y: 0.08, z: 6.86}
+  m_LocalPosition: {x: 0.9, y: 0.08, z: 6.55}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8172,7 +8171,7 @@ MonoBehaviour:
   entries:
   - prefab: {fileID: 2312193798527065545, guid: cf0e5abb906dc294d8cf2a3ac35b9e9a, type: 3}
     count: 1
-  areaSize: {x: 4, y: 0, z: 2}
+  areaSize: {x: 3.5, y: 0, z: 2}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -9682,7 +9681,7 @@ Transform:
   m_GameObject: {fileID: 2023541308}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.056, y: 0.08, z: 2.347}
+  m_LocalPosition: {x: 4.06, y: 0.08, z: 3.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

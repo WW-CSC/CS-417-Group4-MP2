@@ -184,34 +184,48 @@ public class ThresholdManager : MonoBehaviour
             t.onCleared.Invoke();
 
             // 3. Thresholds on the Horizon: show what to do next.
-            UpdateGoals();
+            yield return StartCoroutine(UpdateGoals());
         }
 
         revealing = false;
     }
 
-    void UpdateGoals()
+    IEnumerator UpdateGoals()
+{
+    if (goalLabel == null) yield break;
+
+    var lines = new List<string>();
+    bool anyCleared = false;
+    bool anyPending = false;
+
+    foreach (var t in thresholds)
     {
-        if (goalLabel == null) return;
-
-        var lines = new List<string>();
-        bool anyCleared = false;
-        bool anyPending = false;
-
-        foreach (var t in thresholds)
+        if (t.cleared)
         {
-            if (t.cleared) { anyCleared = true; continue; }
-            anyPending = true;
-            if (PrerequisitesMet(t) && !string.IsNullOrEmpty(t.goalText))
-                lines.Add("• " + t.goalText);
+            anyCleared = true;
+            continue;
         }
 
-        if (!anyCleared) return;   // the horizon only appears AFTER a threshold has been cleared
+        anyPending = true;
 
-        goalLabel.text = anyPending
-            ? "Next goals:\n" + string.Join("\n", lines)
-            : "All goals complete!";
-
-        if (goalPanel != null) goalPanel.SetActive(true);
+        if (PrerequisitesMet(t) && !string.IsNullOrEmpty(t.goalText))
+            lines.Add("• " + t.goalText);
     }
+
+    // Only show the horizon after a threshold has been cleared.
+    if (!anyCleared) yield break;
+
+    goalLabel.text = anyPending
+        ? "Next goals:\n" + string.Join("\n", lines)
+        : "All goals complete!";
+
+    if (goalPanel != null)
+        goalPanel.SetActive(true);
+
+    // Keep the goals panel visible for the specified duration.
+    yield return new WaitForSeconds(revealSeconds);
+
+    if (goalPanel != null)
+        goalPanel.SetActive(false);
+}
 }
