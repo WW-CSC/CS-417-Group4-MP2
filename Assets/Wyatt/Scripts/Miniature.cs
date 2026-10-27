@@ -69,6 +69,7 @@ public class Miniature : MonoBehaviour
 
         if (built != null)
         {
+            ThresholdManager.Count("Built " + buildingId);
             if (!string.IsNullOrEmpty(costResource))
                 ResourceManager.Instance.TryConsume(costResource, costAmount);
 

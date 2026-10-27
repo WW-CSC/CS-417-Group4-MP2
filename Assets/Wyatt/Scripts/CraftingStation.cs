@@ -18,6 +18,7 @@ public class Recipe
     public List<RecipeItem> outputs = new List<RecipeItem>();
     public float craftSeconds = 3f;
     public float minFurnaceHeat = 0f;   // 0 = no furnace needed (anvil). >0 = furnace must be this hot.
+    public GameObject prefabToSpawn;
 }
 
 // Use one on the furnace (smelting recipes) and one on the anvil (forging recipes).
@@ -30,6 +31,7 @@ public class CraftingStation : MonoBehaviour
     public Transform progressBar;      // optional: a thin cube, scaled along X as Progress fills
     public TMP_Text statusLabel;       // optional: shows "Need 2 Iron Ore" etc.
     public TMP_Text[] buttonLabels;    // optional: label i is auto-filled with recipe i's description
+    public string counterName;
 
     Stat progress;
     Recipe current;
@@ -97,8 +99,16 @@ public class CraftingStation : MonoBehaviour
 
     void Finish()
     {
-        foreach (var o in current.outputs) ResourceManager.Instance.Add(o.resource, o.amount);
+        foreach (var o in current.outputs){
+            ResourceManager.Instance.Add(o.resource, o.amount);
+            PlayerResources.Instance.Add(o.resource, o.amount);
+        }
+        if(current.prefabToSpawn != null)
+        {
+            GameObject spawnedObj = Instantiate(current.prefabToSpawn);
+        }
         Say($"{current.recipeName} done!");
+        ThresholdManager.Count("Smelted");
         crafting = false;
         current = null;
         progress.Set(0f);
