@@ -154,55 +154,61 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CraftingStation
   recipes:
-  - recipeName: Iron Sword
+  - recipeName: Hoe
     inputs:
     - resource: Iron Ingots
-      amount: 4
-    outputs:
-    - resource: Iron Sword
       amount: 1
+    outputs: []
     craftSeconds: 10
     minFurnaceHeat: 0
-  - recipeName: Pickaxe Iron
+    prefabToSpawn: {fileID: 7729367872323202521, guid: de1b25feb34266841baf25e213200dc3, type: 3}
+  - recipeName: Sickle
     inputs:
-    - resource: Iron Ingots
+    - resource: 1
       amount: 5
     outputs:
     - resource: Pickaxe Iron
       amount: 1
     craftSeconds: 10
     minFurnaceHeat: 0
-  - recipeName: Pickaxe Bronze
+    prefabToSpawn: {fileID: 3152550909274793438, guid: 4b57a0cab5ce7564da6f50430f3dc5a7, type: 3}
+  - recipeName: Watering Can
     inputs:
     - resource: Bronze Ingots
-      amount: 5
+      amount: 1
     outputs:
     - resource: Pickaxe Bronze
       amount: 1
     craftSeconds: 10
     minFurnaceHeat: 0
-  - recipeName: Bronze Sword
+    prefabToSpawn: {fileID: 0}
+  - recipeName: Bullets
     inputs:
-    - resource: Bronze Ingots
-      amount: 4
-    outputs:
-    - resource: Sword Bronze
+    - resource: Iron Ingots
       amount: 1
+    - resource: Rubble
+      amount: 3
+    outputs:
+    - resource: Bullets
+      amount: 100
     craftSeconds: 7
     minFurnaceHeat: 0
-  - recipeName: Bullet Casings
+    prefabToSpawn: {fileID: 0}
+  - recipeName: Coins
     inputs:
-    - resource: Brass Ingots
+    - resource: Gold Ingots
       amount: 1
     outputs:
-    - resource: Bullet Casings
+    - resource: Coins
       amount: 10
     craftSeconds: 5
     minFurnaceHeat: 0
+    prefabToSpawn: {fileID: 0}
   furnace: {fileID: 0}
   progressBar: {fileID: 3790548072619167736}
   statusLabel: {fileID: 5259729566610032969}
   buttonLabels: []
+  counterName: 
 --- !u!114 &4499187481949979430
 MonoBehaviour:
   m_ObjectHideFlags: 0
