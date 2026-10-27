@@ -44,5 +44,22 @@ namespace Yunfan
         {
             waterReserve = Mathf.Min(100f, waterReserve + amount);
         }
+
+        void OnTriggerEnter(Collider other)
+        {
+            Zijian.WaterPortion water = other.GetComponentInParent<Zijian.WaterPortion>();
+            if (water == null || !water.gameObject.activeSelf) return;
+
+            if (waterReserve >= 100f)
+            {
+                Hint.Show(transform, "Sprinkler is full\nBring the water back when it runs low", 1f);
+                return;
+            }
+
+            AddWater(40f);
+            Hint.Show(transform, "+40 Water from the ranch", 1f);
+            water.gameObject.SetActive(false);
+            Destroy(water.gameObject);
+        }
     }
 }

@@ -11,6 +11,9 @@ namespace Yunfan
         public ResourceType output;
         public int outputAmount;
 
+        [System.NonSerialized] public bool fromRanch;
+        [System.NonSerialized] public Zijian.FarmResource ranchInput;
+
         public Recipe() { }
 
         public Recipe(ResourceType input, int inputAmount, ResourceType output, int outputAmount)
@@ -20,11 +23,21 @@ namespace Yunfan
             this.output = output;
             this.outputAmount = outputAmount;
         }
+
+        public Recipe(Zijian.FarmResource ranchInput, int inputAmount, ResourceType output, int outputAmount)
+        {
+            fromRanch = true;
+            this.ranchInput = ranchInput;
+            this.inputAmount = inputAmount;
+            this.output = output;
+            this.outputAmount = outputAmount;
+        }
     }
 
     public class TradeStall : MonoBehaviour
     {
         public CraftButton buttonPrefab;
+        readonly List<CraftButton> buttons = new();
         public int columns = 7;
 
         public List<Recipe> recipes = new()
@@ -48,15 +61,43 @@ namespace Yunfan
 
         void Start()
         {
+            recipes.Add(new Recipe(Zijian.FarmResource.Milk, 1, ResourceType.Coin, 3));
+            recipes.Add(new Recipe(Zijian.FarmResource.Eggs, 1, ResourceType.Coin, 2));
+            recipes.Add(new Recipe(Zijian.FarmResource.Wool, 1, ResourceType.Coin, 4));
+            foreach (Recipe r in recipes)
+            {
+                CraftButton button = Instantiate(buttonPrefab, transform);
+                button.Setup(r);
+                buttons.Add(button);
+            }
+
+            if (Progression.Instance != null) Progression.Instance.UnlocksChanged += Layout;
+            Layout();
+        }
+
+        void OnDestroy()
+        {
+            if (Progression.Instance != null) Progression.Instance.UnlocksChanged -= Layout;
+        }
+
+        void Layout()
+        {
+            int shown = 0;
             for (int i = 0; i < recipes.Count; i++)
             {
-                int row = i / columns;
-                int col = i % columns;
+                Recipe r = recipes[i];
+                Progression p = Progression.Instance;
+                bool visible = p == null
+                    || ((r.fromRanch ? p.RanchHelp : p.IsUnlocked(r.input)) && p.IsUnlocked(r.output));
 
-                CraftButton button = Instantiate(buttonPrefab, transform);
-                button.transform.localPosition = new Vector3(
+                buttons[i].gameObject.SetActive(visible);
+                if (!visible) continue;
+
+                int row = shown / columns;
+                int col = shown % columns;
+                buttons[i].transform.localPosition = new Vector3(
                     (col - (columns - 1) / 2f) * 0.4f, 0f, -row * 0.35f);
-                button.Setup(recipes[i]);
+                shown++;
             }
         }
     }

@@ -17,6 +17,7 @@ namespace Yunfan
 
         public int startingSeeds = 3;
         public event Action Changed;
+        public event Action<ResourceType, int> Added;
 
         readonly Dictionary<ResourceType, int> amounts = new();
 
@@ -26,6 +27,7 @@ namespace Yunfan
             foreach (ResourceType t in Enum.GetValues(typeof(ResourceType)))
                 amounts[t] = t.ToString().EndsWith("Seed") ? startingSeeds : 0;
             amounts[ResourceType.Fertilizer] = 2;
+            amounts[ResourceType.CarrotSeed] = 5;
         }
 
         public int Get(ResourceType type)
@@ -37,6 +39,7 @@ namespace Yunfan
         {
             amounts[type] += amount;
             Changed?.Invoke();
+            Added?.Invoke(type, amount);
         }
 
         public bool TrySpend(ResourceType type, int amount)

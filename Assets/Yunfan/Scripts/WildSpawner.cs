@@ -21,9 +21,6 @@ namespace Yunfan
         {
             grid = GetComponent<GridManager>();
 
-            foreach (Vector2Int padCell in padCells)
-                grid.Place(padPrefab, padCell, GridLayer.Ground);
-
             foreach (GameObject prefab in wildPrefabs)
                 for (int i = 0; i < countEach; i++)
                     SpawnAtRandomCell(prefab, true);
@@ -82,6 +79,16 @@ namespace Yunfan
                 if (!CanSpawn(cell)) continue;
                 Spawn(weedPrefab, cell);
                 return;
+            }
+        }
+
+        public void PlacePads()
+        {
+            foreach (Vector2Int cell in padCells)
+            {
+                grid.Remove(cell, GridLayer.Object);
+                grid.Remove(cell, GridLayer.Ground);
+                grid.Place(padPrefab, cell, GridLayer.Ground);
             }
         }
     }
