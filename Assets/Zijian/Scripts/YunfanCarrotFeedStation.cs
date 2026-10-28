@@ -16,6 +16,7 @@ namespace Zijian
         float nextRefresh;
         public bool CanConvert => (recipeUnlocks == null || recipeUnlocks.IsUnlocked(5)) && crops != null && farm != null && crops.Get(Yunfan.ResourceType.Carrot) > 0 && farm.Amount(FarmResource.Feed) <= int.MaxValue - 2;
         public int Carrots => crops != null ? crops.Get(Yunfan.ResourceType.Carrot) : 0;
+        internal void BindCrops(Yunfan.PlayerResources inventory) => crops = inventory;
         public bool CanCraftMash => (recipeUnlocks == null || recipeUnlocks.IsUnlocked(6)) && crops != null && farm != null && Carrots >= 2 && farm.Amount(FarmResource.Milk) >= 1 && farm.Amount(FarmResource.Feed) <= int.MaxValue - 5;
 
         public bool CraftMash()
