@@ -528,6 +528,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2182607842523159889}
     m_Modifications:
+    - target: {fileID: 255609561334113767, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 171bdb9906e6a13418d9e4c10cb50d06, type: 2}
     - target: {fileID: 2902496521622701962, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 3
@@ -550,7 +554,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3450004019113720736, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_Name
-      value: Iron sword
+      value: Hoe
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalScale.x
@@ -566,7 +570,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.23831445
+      value: -0.5068356
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.y
@@ -574,23 +578,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.55119586
+      value: -0.19328964
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -622,6 +626,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2182607842523159889}
     m_Modifications:
+    - target: {fileID: 255609561334113767, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f6a4b10c69f0a56498c3c553d1d08641, type: 2}
     - target: {fileID: 2902496521622701962, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 3
@@ -648,7 +656,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3450004019113720736, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_Name
-      value: Bronze Pickaxe
+      value: Watering Can
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalScale.x
@@ -664,7 +672,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.056
+      value: -0.3250955
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.y
@@ -672,23 +680,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.551
+      value: -0.19721803
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -720,6 +728,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2182607842523159889}
     m_Modifications:
+    - target: {fileID: 255609561334113767, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e393b7f42716ec9468783eb6fc28211f, type: 2}
     - target: {fileID: 2902496521622701962, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 3
@@ -746,7 +758,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3450004019113720736, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_Name
-      value: Bronze sword
+      value: Bullets
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalScale.x
@@ -762,7 +774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.039
+      value: -0.23021291
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.y
@@ -770,23 +782,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.551
+      value: -0.19814812
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -904,6 +916,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2182607842523159889}
     m_Modifications:
+    - target: {fileID: 255609561334113767, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ff7ffa8fad0e35143bfb861a3add6341, type: 2}
     - target: {fileID: 2902496521622701962, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 3
@@ -930,7 +946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3450004019113720736, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_Name
-      value: Iron Pickaxe
+      value: Sickel
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalScale.x
@@ -946,7 +962,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.147
+      value: -0.416
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.y
@@ -954,23 +970,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.551
+      value: -0.195
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1002,6 +1018,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2182607842523159889}
     m_Modifications:
+    - target: {fileID: 255609561334113767, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 55fa8b55bf4adc74cafcca3008506a70, type: 2}
     - target: {fileID: 2902496521622701962, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 3
@@ -1028,7 +1048,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3450004019113720736, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_Name
-      value: Bullet casings
+      value: Coins
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalScale.x
@@ -1044,7 +1064,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.135
+      value: -0.134074
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1052,23 +1072,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.551
+      value: -0.19708581
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8920862262301877570, guid: 7aa8fa17102a3834090c511bd0dd5716, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
