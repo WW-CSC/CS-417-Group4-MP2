@@ -164,7 +164,7 @@ MonoBehaviour:
     prefabToSpawn: {fileID: 7729367872323202521, guid: de1b25feb34266841baf25e213200dc3, type: 3}
   - recipeName: Sickle
     inputs:
-    - resource: 1
+    - resource: Iron Ingots
       amount: 5
     outputs:
     - resource: Pickaxe Iron
@@ -181,7 +181,7 @@ MonoBehaviour:
       amount: 1
     craftSeconds: 10
     minFurnaceHeat: 0
-    prefabToSpawn: {fileID: 0}
+    prefabToSpawn: {fileID: 4351784278180700801, guid: de4131a6e0ad7f94f866ca112f3aa1df, type: 3}
   - recipeName: Bullets
     inputs:
     - resource: Iron Ingots
@@ -435,13 +435,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7169711043438966196}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7087485, z: -0, w: 0.7054613}
-  m_LocalPosition: {x: 0.0109212855, y: -0.0011023879, z: -0.11946358}
-  m_LocalScale: {x: 0.038250092, y: 0.028350292, z: 0.47593436}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.010921, y: -0.0011023879, z: -0.11946}
+  m_LocalScale: {x: 0.43758127, y: 0.028350292, z: 0.03}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2182607842523159889}
-  m_LocalEulerAnglesHint: {x: 0, y: 40.207, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1158434575648568312
 MeshFilter:
   m_ObjectHideFlags: 0
