@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 1946093269379597960}
   - component: {fileID: 692387234771514575}
   m_Layer: 0
-  m_Name: Animal
+  m_Name: Animal_Boar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

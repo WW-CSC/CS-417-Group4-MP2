@@ -8,6 +8,7 @@ namespace Zijian
     {
         [SerializeField] Transform cropFarm;
         readonly List<Home> homes = new();
+        internal void BindCropFarm(Transform root) => cropFarm = root;
         public string LastMessage { get; private set; } = "Return available tools and seed bags to their starting positions.";
 
         sealed class Home

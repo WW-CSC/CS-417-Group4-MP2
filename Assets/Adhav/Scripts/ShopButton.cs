@@ -20,6 +20,7 @@ public class ShopButton : MonoBehaviour
     public GameObject spawnPrefab;
     public Transform spawnPoint;
     public TMP_Text label;
+    [TextArea] public string failHint = "Hunt boars to collect hides.";
 
     void Awake()
     {
@@ -34,11 +35,18 @@ public class ShopButton : MonoBehaviour
 
         foreach (ResourceAmount c in costs)
         {
-            if (pr.Get(c.name) < c.amount) { Flash("Not enough " + c.name); return; }
+            if (string.IsNullOrEmpty(c.name)) continue;
+            if (pr.Get(c.name) < c.amount)
+            {
+                Flash($"Not enough {c.name}!\n{failHint}");
+                return;
+            }
         }
 
-        foreach (ResourceAmount c in costs) pr.Spend(c.name, c.amount);
-        foreach (ResourceAmount r in rewards) pr.Add(r.name, r.amount);
+        foreach (ResourceAmount c in costs)
+            if (!string.IsNullOrEmpty(c.name)) pr.Spend(c.name, c.amount);
+        foreach (ResourceAmount r in rewards)
+            if (!string.IsNullOrEmpty(r.name)) pr.Add(r.name, r.amount);
         if (spawnPrefab != null && spawnPoint != null)
             Instantiate(spawnPrefab, spawnPoint.position, spawnPoint.rotation);
 
@@ -54,7 +62,7 @@ public class ShopButton : MonoBehaviour
     IEnumerator FlashRoutine(string msg)
     {
         ShowLabel(msg);
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2.5f);
         ShowLabel(null);
     }
 
@@ -68,12 +76,13 @@ public class ShopButton : MonoBehaviour
 
     static string Describe(ResourceAmount[] list)
     {
-        if (list == null || list.Length == 0) return "";
+        if (list == null) return "";
         var sb = new StringBuilder();
-        for (int i = 0; i < list.Length; i++)
+        foreach (ResourceAmount r in list)
         {
-            if (i > 0) sb.Append(" + ");
-            sb.Append($"{list[i].amount} {list[i].name}");
+            if (string.IsNullOrEmpty(r.name) || r.amount == 0) continue;
+            if (sb.Length > 0) sb.Append(" + ");
+            sb.Append($"{r.amount} {r.name}");
         }
         return sb.ToString();
     }
