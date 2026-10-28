@@ -5053,7 +5053,7 @@ MonoBehaviour:
   maxIntensity: 3
   burnRate: 1
   brightnessSpeed: 50
-  flame: {fileID: 0}
+  flame: {fileID: 890686808922621417}
   fuelResource: Coal
   fuelCost: 1
   oilPerRefuel: 30
